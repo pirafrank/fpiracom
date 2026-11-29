@@ -1,6 +1,36 @@
 {
   "projects": [
     {
+      "name": "email-imap-mcp-plugin",
+      "description": "An MCP server and Codex plugin to securely attach your email account via IMAP to your harnesses",
+      "group": "AI",
+      "homepage": "https://github.com/pirafrank/email-imap-mcp-plugin",
+      "repourl": "https://github.com/pirafrank/email-imap-mcp-plugin",
+      "image": "",
+      "license": "MIT",
+      "skills": ["Python", "MCP"],
+      "creationDate": "2026-11-27T00:00:00Z",
+      "lastUpdate": "",
+      "isFeatured": false,
+      "isArchived": false,
+      "maintained": true
+    },
+    {
+      "name": "checkhealth",
+      "description": "You add tools to your toolbelt. You want to check if everything is in place. You want to 'checkhealth'. It works for you, and for the sandboxed AI agents you hand a toolbelt to.",
+      "group": "AI",
+      "homepage": "https://github.com/pirafrank/checkhealth",
+      "repourl": "https://github.com/pirafrank/checkhealth",
+      "image": "",
+      "license": "MIT",
+      "skills": ["Rust", "shell"],
+      "creationDate": "2026-11-25T00:00:00Z",
+      "lastUpdate": "",
+      "isFeatured": false,
+      "isArchived": false,
+      "maintained": true
+    },
+    {
       "name": "arxiv.koplugin",
       "description": "Download arXiv PDFs by identifier or URL from KOReader",
       "group": "Plugins",
@@ -303,7 +333,7 @@
     {
       "name": "Workspace",
       "description": "A workspace-in-a-container development environment, based on my dotfiles.",
-      "group": "CLI",
+      "group": "AI",
       "homepage": "https://github.com/pirafrank/workspace#readme",
       "repourl": "https://github.com/pirafrank/workspace",
       "image": "",

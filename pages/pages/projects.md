@@ -40,6 +40,8 @@ Projects in this page may be available for download from one or more of these pu
 - [npm.js](https://www.npmjs.com/~pirafrank)
 - [rubygems.org](https://rubygems.org/profiles/pirafrank)
 - [Docker Hub](https://hub.docker.com/u/pirafrank)
+- [Azure Marketplace](https://marketplace.visualstudio.com/publishers/pirafrank)
+- [Ansible Galaxy](https://galaxy.ansible.com/ui/namespaces/pirafrank/)
 
 ## {{ page.pinned_text }}
 

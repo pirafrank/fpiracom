@@ -24,7 +24,7 @@ This matters for browser interfaces, but also for backend services, CLIs, build 
 
 ## Vibe coding and agent-assisted engineering are different things
 
-As I argued when writing about [why refusing AI misses the point]({% post_url 2026-11-22-on-refusing-AI-and-missing-the-point %}), blind delegation ("vibe coding") works for disposable prototypes, not for systems that have to survive real users and ongoing maintenance. Agent-assisted engineering requires the opposite: an explicit architecture and verification loop where wrong assumptions are cheap to detect and correct.
+As I argued when writing about [why refusing AI misses the point](), blind delegation ("vibe coding") works for disposable prototypes, not for systems that have to survive real users and ongoing maintenance. Agent-assisted engineering requires the opposite: an explicit architecture and verification loop where wrong assumptions are cheap to detect and correct.
 
 ## Every abstraction spends an uncertainty budget
 

@@ -24,7 +24,7 @@ I keep coming back to three questions:
 
 The first thing I would like to remove from the conversation is a little theatre.
 
-As I argued when writing about [AI as the latest layer of software abstraction]({% post_url 2026-11-22-on-refusing-AI-and-missing-the-point %}), AI is a tool - a powerful and sometimes surprisingly useful one, but still a tool. When something changes who can perform a task, lowers the cost of experimentation or moves a boundary that looked fixed, people talk about it. That is reasonable. It does not mean that every discussion is useful, or that the tool has removed the need for judgment.
+As I argued when writing about [AI as the latest layer of software abstraction](), AI is a tool - a powerful and sometimes surprisingly useful one, but still a tool. When something changes who can perform a task, lowers the cost of experimentation or moves a boundary that looked fixed, people talk about it. That is reasonable. It does not mean that every discussion is useful, or that the tool has removed the need for judgment.
 
 For a developer, an AI assistant can be useful for exploring an unfamiliar API, producing a first draft, translating between languages, explaining an error, generating test cases or reducing the amount of typing required for a repetitive change. It can also confidently suggest a wrong API, invent a dependency, miss a security boundary or make a codebase harder to understand.
 

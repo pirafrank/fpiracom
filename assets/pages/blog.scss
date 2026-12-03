@@ -22,12 +22,13 @@
 }
 
 .blog-entry {
-  padding: 0em 0em 1.4em;
-  margin-left: 1em;
+  padding: 16px 20px;
+  margin: 20px 0 25px;
+  border: 1px solid $lighterGray;
+  border-radius: $cardBorderRadius;
 
     @include mobile {
-      //text-align: center;
-      margin-left: 0em;
+      padding: 16px;
     }
 
     @include retina {
@@ -39,33 +40,40 @@
 }
 
 .blog-entry-link {
-  padding-bottom: 3px;
+  padding-bottom: 0;
   a {
     font-family: $defaultSerif;
-    font-size: 20px;
+    font-size: 1.15em;
     color: $darkerGray;
-    @include mobile {
-      font-size: 18px;
-    }
   }
 }
 
+.blog-entry-excerpt {
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+  font-size: 0.95em;
+}
+
 .blog-entry-details {
-  padding-top: 3px;
+  margin-top: 0.75em;
+  padding-top: 0.65em;
+  border-top: 1px solid $lightGray;
   font-family: $defaultSansSerif;
-  font-size: 14px;
+  font-size: 0.85em;
   color: $gray;
-  @include mobile {
-    font-size: 16px;
-  }
 }
 
 .blog-entry-details-thin {
   padding-top: 3px;
   font-family: $defaultSansSerif;
-  font-size: 14px;
+  font-size: 0.85em;
   color: $gray;
-  @include mobile {
-    font-size: 16px;
-  }
+}
+
+.blog-meta-details {
+  margin-top: 0.75em;
+  padding-top: 0.65em;
+  font-family: $defaultSansSerif;
+  font-size: 0.85em;
+  color: $gray;
 }

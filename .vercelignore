@@ -29,4 +29,5 @@ _site
 zj-workspace.kdl
 .zellij_layout.kdl
 schemas
+workers
 

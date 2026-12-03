@@ -1,0 +1,10 @@
+name = "fpiracom-telegram-publisher"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_OWNER = "pirafrank"
+GITHUB_REPO = "fpiracom"
+GITHUB_BRANCH = "main"
+JEKYLL_COLLECTIONS = "news,news_ai,news_xr"
+TIMEZONE = "Europe/Rome"

@@ -66,3 +66,7 @@ _devto
 # substack-compatible generated posts
 _substack
 
+# cloudflare workers local state and secrets
+.wrangler
+.dev.vars
+

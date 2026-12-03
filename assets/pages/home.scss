@@ -289,6 +289,7 @@ h1, h2, h3, h4, h5, h6 {
 
   @include mobile {
     font-size: 26px;
+    padding-left: 10px;
   }
 }
 
@@ -372,10 +373,21 @@ h1, h2, h3, h4, h5, h6 {
 
 .low-links {
   padding-right: 1em;
+
+  @include mobile {
+    display: inline-block;
+    padding-left: 10px;
+  }
 }
 
 .resources {
   padding-top: 1em;
+
+  > p {
+    @include mobile {
+      padding-left: 10px;
+    }
+  }
 
   /*
   @include mobile {
@@ -383,6 +395,13 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.6em;
   }
   */
+}
+
+.home-card-list {
+  @include mobile {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
 }
 
 //

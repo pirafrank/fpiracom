@@ -51,16 +51,18 @@ in_search: false
 
       <div class="resources">
         <div class="sectionTitle">News</div>
+        <div class="home-card-list">
           {% assign news_items = site.news | sort: "date" | reverse %}
           {% for item in news_items limit: site.home.max_news %}
           <article class="news-item">
             <div class="news-item-title">
-              {% if item.np %}<span class="news-item-new-project">New project</span>{% endif %}<strong>{{ item.title }}</strong>
+              {% if item.np %}<span class="news-item-new-project">New project</span>{% endif %}<h2>{{ item.title }}</h2>
             </div>
             <div class="entry">{{ item.content }}</div>
             <div class="news-date">{{ item.date | date: "%B %-d, %Y" }}</div>
           </article>
           {% endfor %}
+        </div>
       </div>
 
       <div>
@@ -75,6 +77,7 @@ in_search: false
 
       <div id="posts">
         <div class="sectionTitle">Blog posts</div>
+        <div class="home-card-list">
         {% assign sortedPosts = site.posts | sort: 'most_recent_edit' | reverse %}
         {% for post in sortedPosts limit: site.home.max_posts %}
           <div class="news newsEntry">
@@ -92,6 +95,7 @@ in_search: false
             </div>
           </div>
         {% endfor %}
+        </div>
       </div>
 
       <div>

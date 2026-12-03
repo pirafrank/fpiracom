@@ -15,10 +15,6 @@
       font-size: 18px;
     }
   }
-
-  @include mobile {
-    text-align: center;
-  }
 }
 
 .blog-entry {
@@ -68,6 +64,7 @@
   font-family: $defaultSansSerif;
   font-size: 0.85em;
   color: $gray;
+  line-height: 2.0em;
 }
 
 .blog-meta-details {

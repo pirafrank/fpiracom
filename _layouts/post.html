@@ -27,7 +27,7 @@ custom_css: ['layouts/posts']
 
             {% if page.tags != empty %}
             <br>
-            Tags:
+            <i class="fa-solid fa-tags" aria-label="Tags" title="Tags"></i>&nbsp;
               {% for tag in page.tags %}
                 {% assign tagId = tag | downcase | replace:' ','-' | replace: '.','-' %}
                 <span class="tag-chip">

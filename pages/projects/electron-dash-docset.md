@@ -7,7 +7,7 @@ github: "https://github.com/pirafrank/electron-dash-docset"
 
 ### What is *electron dash docset*?
 
-Electron Dash Docset is a tool to generate an offline package of the [electron](http://electron.atom.io/) documentation for [Dash](https://kapeli.com/dash), a great app by Kapeli.
+Electron Dash Docset is a tool to generate an offline package of the [electron](https://electron.atom.io/) documentation for [Dash](https://kapeli.com/dash), a great app by Kapeli.
 
 ### How it works?
 
@@ -27,7 +27,7 @@ As the maintainer of the user-contributed [Electron Dash docset](https://github.
 
 Auto Mode it's designed to be run by cron on a server (say a small VPS or even your Raspberry Pi with a public IP). In Auto Mode the script will check for a new version of the electron documentation (thanks to cron). If a new version is found, it will:
 
-1. Notify you via [Pushbullet](http://pushbullet.com)
+1. Notify you via [Pushbullet](https://pushbullet.com)
 
 2. Run all the scripts and create an updated version of the docset
 
@@ -53,7 +53,7 @@ Electron Dash Docset is released under the GNU GPLv3.
 
 **I have a compatible app. Is there any mirror of the packed docsets?**
 
-Sure. You can access all the packed versions from [here](http://cdn.{{ site.domain}}/public/electron/dash-docsets/).
+Sure. You can access all the packed versions from [here](https://cdn.{{ site.domain }}/public/electron/dash-docsets/).
 
 <br>
 

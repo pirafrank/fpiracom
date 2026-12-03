@@ -9,7 +9,9 @@
   {% endif %}
   <div class="blog-entry-details-thin">
     <br>
-    <i class="fa-solid fa-layer-group" aria-label="Categories" title="Categories"></i> <a href="{{ site.baseurl }}/blog/categories/{{ post.categories }}">{{ post.categories }}</a>
+    {% assign categoryName = post.categories[0] %}
+    {% assign categoryId = categoryName | downcase | replace:' ','-' | replace: '.','-' %}
+    <i class="fa-solid fa-layer-group" aria-label="Categories" title="Categories"></i> <a href="{{ site.baseurl }}/blog/categories/{{ categoryId }}">{{ categoryName }}</a>
     &nbsp;&#183;&nbsp;
     <i class="fa-solid fa-tags" aria-label="Tags" title="Tags"></i>
     {% for tag in post.tags %}

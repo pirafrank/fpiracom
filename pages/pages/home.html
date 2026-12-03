@@ -1,7 +1,9 @@
 ---
 layout: default
 permalink: /
-custom_css: "pages/home"
+custom_css:
+  - "pages/home"
+  - "pages/news"
 is_home: true
 show_title: false
 in_search: false
@@ -49,14 +51,24 @@ in_search: false
 
       <div class="resources">
         <div class="sectionTitle">News</div>
-          <ul>
-          {% for news_item in site.data.home_news.recent limit: site.home.max_news %}
-            <li>{{ news_item | markdownify | strip_newlines | remove: '<p>' | remove: '</p>' }}</li>
+          {% assign news_items = site.news | sort: "date" | reverse %}
+          {% for item in news_items limit: site.home.max_news %}
+          <article class="news-item">
+            <div class="news-item-title">
+              {% if item.np %}<span class="news-item-new-project">New project</span>{% endif %}<strong>{{ item.title }}</strong>
+            </div>
+            <div class="entry">{{ item.content }}</div>
+            <div class="news-date">{{ item.date | date: "%B %-d, %Y" }}</div>
+          </article>
           {% endfor %}
-          {% for news_item in site.data.home_news.pinned %}
-            <li>{{ news_item | markdownify | strip_newlines | remove: '<p>' | remove: '</p>' }}</li>
-          {% endfor %}
-          </ul>
+      </div>
+
+      <div>
+        <p>
+          <span class="low-links">
+            Read all <a href="{{ site.baseurl }}/news/">news and updates</a>.
+          </span>
+        </p>
       </div>
 
       <br/>

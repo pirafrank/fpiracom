@@ -38,3 +38,19 @@ Jekyll::Hooks.register :site, :pre_render do |site, payload|
       raise "#{git_data} does not exist and dir is not a git working copy."
     end
 end
+
+Jekyll::Hooks.register :site, :pre_render do |site|
+    next unless File.directory?('.git')
+
+    git = Git.open('.', {})
+    site.collections['news']&.docs&.each do |doc|
+        next unless doc.data['date'].nil?
+
+        commit = nil
+        git.log(1).path(doc.relative_path.sub(%r{^/}, '')).each do |entry|
+            commit = entry
+            break
+        end
+        doc.data['date'] = commit.author.date if commit
+    end
+end

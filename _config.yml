@@ -86,6 +86,12 @@ home:
   max_news: 8 # max number of news items to show in home page
   show_excerpt: true # choose whether to show or not excerpt of latest blog posts
 
+# News items
+collections:
+  news:
+    output: true
+    permalink: /news/:name/
+
 # Default values
 # has_fa: enable font-awesome
 # in_search: include in search. Posts are always included.
@@ -113,6 +119,13 @@ defaults:
       layout: "post"
       toc: true
       katex: true
+  -
+    scope:
+      path: ""
+      type: "news"
+    values:
+      layout: "updates"
+      toc: false
   -
     scope:
       path: "pages"

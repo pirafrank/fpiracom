@@ -24,6 +24,19 @@
 }
 */
 
+.page-subtitle {
+  // edit appearance of post subtitle
+  margin-bottom: 1.5em;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: normal;
+  color: $gray;
+
+  @include mobile {
+    font-size: 18px;
+  }
+}
+
 .toc {
   font-size: 16px;
   background: $lightestGray;

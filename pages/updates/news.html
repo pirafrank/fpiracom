@@ -1,0 +1,18 @@
+---
+layout: updates
+permalink: /news/
+title: Updates and News
+description: "About what's new and latest projects releases"
+custom_css: "pages/news"
+---
+
+{% assign news_items = site.news | sort: "date" | reverse %}
+{% for item in news_items %}
+  <article class="news-item">
+    <div class="news-item-title">
+      {% if item.np %}<span class="news-item-new-project">New project</span>{% endif %}<strong>{{ item.title }}</strong>
+    </div>
+    <div class="entry">{{ item.content }}</div>
+    <div class="news-date">{{ item.date | date: "%B %-d, %Y" }}</div>
+  </article>
+{% endfor %}

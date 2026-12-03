@@ -1,0 +1,66 @@
+---
+---
+
+@use "variables" as *;
+
+.news-item {
+  //background: $lightestGray;
+  border: 1px solid $lighterGray;
+  border-radius: $cardBorderRadius;
+  margin: 20px 0 25px;
+  padding: 20px;
+}
+
+.news-item-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6em;
+
+  strong {
+    flex: 1 1 auto;
+    font-size: 1.10em;
+    line-height: 1.3;
+    margin: 0;
+  }
+}
+
+.news-item-new-project {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 8px;
+  border: 1px solid $white;
+  border-radius: $buttonBorderRadius;
+  color: $white;
+  background-color: $darkBlue;
+  font-size: 0.75em;
+  font-weight: normal;
+  line-height: 1.4;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.news-item .entry {
+  margin: 0;
+  font-size: 0.95em;
+
+  code {
+    color: #24292f;
+    background-color: #f6f8fa;
+    border: 1px solid rgba(27, 31, 36, 0.15);
+    border-radius: 6px;
+    padding: 0.15em 0.35em;
+    font-size: 0.85em;
+    white-space: break-spaces;
+  }
+}
+
+.news-date {
+  display: block;
+  font-size: 0.85em;
+  margin-top: 0.75em;
+  padding-top: 0.65em;
+  border-top: 1px solid $lightGray;
+  color: $gray;
+}

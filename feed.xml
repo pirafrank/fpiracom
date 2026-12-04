@@ -16,20 +16,27 @@ layout: null
       <link>{{ '/' | absolute_url }}</link>
     </image>
     <generator>Jekyll v{{ jekyll.version }}</generator>
-    {% assign sortedPosts = site.posts | sort: 'most_recent_edit' | reverse %}
-    {% for post in sortedPosts limit: site.feeds.entries %}
+    {% assign feed_entries = site.data.feed_entries %}
+    {% for entry in feed_entries limit: site.feeds.entries %}
       <item>
+        {% if entry.collection == 'news' %}
+        <title>{{ entry.title | xml_escape }}</title>
+        <description>{{ entry.content | markdownify | strip_html | strip | xml_escape }}</description>
+        <pubDate>{{ entry.date | date_to_rfc822 }}</pubDate>
+        <link>{{ entry.url | prepend: site.baseurl | prepend: site.url }}</link>
+        <guid isPermaLink="true">{{ entry.url | prepend: site.baseurl | prepend: site.url }}</guid>
+        {% else %}
         {% assign updated = "" %}
-        {% if post.most_recent_update %}
+        {% if entry.most_recent_update %}
           {% assign updated = "(Updated) " %}
         {% endif %}
-        <title>{{ updated }}{{ post.title | xml_escape }}</title>
-        {% if post.most_recent_update %}
-          {% assign desc = post.updates.last.content | markdownify | strip_html | xmlescape %}
-        {% elsif post.subtitle %}
-          {% assign desc = post.subtitle | truncatehtml %}
+        <title>{{ updated }}{{ entry.title | xml_escape }}</title>
+        {% if entry.most_recent_update %}
+          {% assign desc = entry.updates.last.content | markdownify | strip_html | xmlescape %}
+        {% elsif entry.subtitle %}
+          {% assign desc = entry.subtitle | truncatehtml %}
         {% else %}
-          {% assign desc = post.description | truncatehtml %}
+          {% assign desc = entry.description | truncatehtml %}
         {% endif %}
         {% assign word_count = desc | number_of_words %}
         {% if word_count < site.feeds.wordlimit %}
@@ -38,16 +45,17 @@ layout: null
           {% assign ellipsis = '... ' %}
         {% endif %}
         <description>{{ desc | truncatewords: site.feeds.wordlimit | xml_escape }}{{ ellipsis }}</description>
-        <pubDate>{{ post.most_recent_edit | date_to_rfc822 }}</pubDate>
-        <link>{{ post.url | prepend: site.baseurl | prepend: site.url }}</link>
-        {% assign post_date = post.date | date: "%s" %}
+        <pubDate>{{ entry.most_recent_edit | date_to_rfc822 }}</pubDate>
+        <link>{{ entry.url | prepend: site.baseurl | prepend: site.url }}</link>
+        {% assign entry_date = entry.date | date: "%s" %}
         {% assign legacy = site.feeds.legacy_threshold | date: "%s" %}
-        {% if post_date < legacy %}
-        <guid isPermaLink="true">{{ post.url | prepend: site.baseurl | prepend: site.url }}</guid>
+        {% if entry_date < legacy %}
+        <guid isPermaLink="true">{{ entry.url | prepend: site.baseurl | prepend: site.url }}</guid>
         {% else %}
-        <guid isPermaLink="false">{{ post.url | to_hash: 'sha256' }}</guid>
+        <guid isPermaLink="false">{{ entry.url | to_hash: 'sha256' }}</guid>
         {% endif %}
-        {% for tag in post.tags %}
+        {% endif %}
+        {% for tag in entry.tags %}
         <category>{{ tag | xml_escape }}</category>
         {% endfor %}
       </item>

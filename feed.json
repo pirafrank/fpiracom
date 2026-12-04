@@ -19,45 +19,67 @@ layout: null
     },{% else %}"{{ site.author }}",{% endif %}
     {% endif %}
 "items": [
-    {% for post in site.posts limit: site.feeds.entries %}
-        {% assign meta_image = post.seo_image_url %}
+    {% assign feed_entries = site.data.feed_entries %}
+    {% for entry in feed_entries limit: site.feeds.entries %}
+        {% if entry.collection == 'news' %}
         {
-            "id": "{{ post.url | to_hash: 'sha256' }}",
+            "id": "{{ entry.url | to_hash: 'sha256' }}",
+            "title": {{ entry.title | jsonify }},
+            "url": "{{ entry.url | absolute_url }}",
+            "summary": {{ entry.content | markdownify | strip_html | strip_newlines | jsonify }},
+            "content_text": {{ entry.content | markdownify | truncatewords: site.feeds.wordlimit | strip_html | strip_newlines | jsonify }},
+            "content_html": {{ entry.content | markdownify | truncatewords: site.feeds.wordlimit | strip_newlines | jsonify }},
+            {% if entry.tags.size > 0 %}"tags": {{ entry.tags | jsonify }},{% endif %}
+            "date_published": "{{ entry.date | date_to_xmlschema }}",
+            "date_modified": "{{ entry.date | date_to_xmlschema }}",
+            "author": {% if site.author.name %} {
+                "name": "{{ site.author.name }}",
+                "url": {% if site.author.url %}"{{ site.author.url }}"{% else %}null{% endif %},
+                "avatar": {% if site.author.avatar %}"{{ site.author.avatar | prepend: site.baseurl | prepend: site.url }}"{% else %}null{% endif %}
+                }
+                {% else %}
+                "{{ site.author }}"
+                {% endif %}
+        }
+        {% else %}
+        {% assign meta_image = entry.seo_image_url %}
+        {
+            "id": "{{ entry.url | to_hash: 'sha256' }}",
             {% assign updated = "" %}
-            {% if post.most_recent_update %}
+            {% if entry.most_recent_update %}
               {% assign updated = "(Updated) " %}
             {% endif %}
-            "title": {{ post.title | prepend: updated | jsonify }},
-            "url": "{{ post.url | absolute_url }}",
-            {% if post.most_recent_update %}
-              {% assign desc = post.updates.last.content | markdownify | strip_html | xmlescape %}
-            {% elsif post.subtitle %}
-              {% assign desc = post.subtitle | truncatehtml %}
+            "title": {{ entry.title | prepend: updated | jsonify }},
+            "url": "{{ entry.url | absolute_url }}",
+            {% if entry.most_recent_update %}
+              {% assign desc = entry.updates.last.content | markdownify | strip_html | xmlescape %}
+            {% elsif entry.subtitle %}
+              {% assign desc = entry.subtitle | truncatehtml %}
             {% else %}
-              {% assign desc = post.description | truncatehtml %}
+              {% assign desc = entry.description | truncatehtml %}
             {% endif %}
             "summary": {{ desc | jsonify }},
-            "content_text": {{ post.content | truncatehtml | truncatewords: site.feeds.wordlimit | strip_html | strip_newlines | jsonify }},
-            "content_html": {{ post.content | truncatehtml | truncatewords: site.feeds.wordlimit | strip_newlines | jsonify }},
-            {% if post.seo_image_url %}"image": {{ meta_image | jsonify }},{% endif %}
-            {% if post.link.size > 1 %}"external_url": "{{ post.link }}",{% endif %}
-            {% if post.banner.size > 1 %}"banner_image": "{{ post.banner }}",{% endif %}
-            {% if post.tags.size > 0 %}"tags": {{ post.tags | jsonify }},{% endif %}
-            {% if post.enclosure.size > 1 %}"attachments": [
+            "content_text": {{ entry.content | truncatehtml | truncatewords: site.feeds.wordlimit | strip_html | strip_newlines | jsonify }},
+            "content_html": {{ entry.content | truncatehtml | truncatewords: site.feeds.wordlimit | strip_newlines | jsonify }},
+            {% if entry.seo_image_url %}"image": {{ meta_image | jsonify }},{% endif %}
+            {% if entry.link.size > 1 %}"external_url": "{{ entry.link }}",{% endif %}
+            {% if entry.banner.size > 1 %}"banner_image": "{{ entry.banner }}",{% endif %}
+            {% if entry.tags.size > 0 %}"tags": {{ entry.tags | jsonify }},{% endif %}
+            {% if entry.enclosure.size > 1 %}"attachments": [
             {
-              "url": "{{ post.enclosure }}",
-              "mime_type": "{{ post.enclosure_type }}",
-              "size_in_bytes": "{{ post.enclosure_length }}"
+              "url": "{{ entry.enclosure }}",
+              "mime_type": "{{ entry.enclosure_type }}",
+              "size_in_bytes": "{{ entry.enclosure_length }}"
             },{% endif %}
-            "date_published": "{{ post.date | date_to_xmlschema }}",
-            "date_modified": "{{ post.most_recent_edit | date_to_xmlschema }}",
-            {% if post.author %}
-                "author": {% if post.author.name %} {
-                "name": "{{ post.author.name }}",
-                "url": {% if post.author.url %}"{{ post.author.url }}"{% else %}null{% endif %},
-                "avatar": {% if post.author.avatar %}"{{ post.author.avatar }}"{% else %}null{% endif %}
+            "date_published": "{{ entry.date | date_to_xmlschema }}",
+            "date_modified": "{{ entry.most_recent_edit | date_to_xmlschema }}",
+            {% if entry.author %}
+                "author": {% if entry.author.name %} {
+                "name": "{{ entry.author.name }}",
+                "url": {% if entry.author.url %}"{{ entry.author.url }}"{% else %}null{% endif %},
+                "avatar": {% if entry.author.avatar %}"{{ entry.author.avatar }}"{% else %}null{% endif %}
                 }
-                {% else %}"{{ post.author }}"{% endif %}
+                {% else %}"{{ entry.author }}"{% endif %}
             {% else %}
                 "author": {% if site.author.name %} {
                 "name": "{{ site.author.name }}",
@@ -68,7 +90,8 @@ layout: null
                 "{{ site.author }}"
                 {% endif %}
             {% endif %}
-        }{% if forloop.last == false %},{% endif %}
+        }
+        {% endif %}{% if forloop.last == false %},{% endif %}
     {% endfor %}
     ]
 }

@@ -195,6 +195,10 @@ The website supports the following feeds:
 
 and allows them to be [easily discovered](https://rknight.me/please-expose-your-rss/).
 
+RSS is also available for news items only, at `/news/feed.xml`.
+
+The main feeds (`/feed.xml`, `/atom.xml`, and `/feed.json`) merge blog posts with the `news` collection and list every entry by date, most recent first. Posts are dated by their last edit, news items by their own date.
+
 ## Embed content
 
 ### Images
@@ -468,6 +472,10 @@ This plugin reorders the `post.updates` array and adds two property to each post
 
 - `most_recent_edit`: this is the most recent edit, which either the creation date or the last update date
 - `most_recent_update`: this is the last update date, if any, otherwise it's null
+
+### FeedEntries
+
+This plugin populates `site.data.feed_entries` with blog posts and `news` collection items in a single list, sorted by date, most recent first. The RSS, Atom and JSON feeds use it to publish both in the same feed, and it runs after `AddPostUpdateInfo` so that updated posts are sorted by their `most_recent_edit` date.
 
 ## APIs
 

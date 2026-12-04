@@ -89,7 +89,7 @@ home:
 # News items
 collections:
   news:
-    output: false
+    output: true
     permalink: /news/:name/
 
 # Default values
@@ -124,7 +124,7 @@ defaults:
       path: ""
       type: "news"
     values:
-      layout: "updates"
+      layout: "news-item"
       toc: false
   -
     scope:

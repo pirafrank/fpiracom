@@ -11,12 +11,27 @@
   padding: 20px;
 }
 
+.no-card {
+  border: 0px;
+  margin-left: 0px;
+  margin-right: 0px;
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
 .news-item-title {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 0.6em;
+
+  h1 {
+    font-weight: $bold;
+    font-family: inherit;
+    margin: 0;
+    padding: 0;
+  }
 
   h2 {
     flex: 1 1 auto;

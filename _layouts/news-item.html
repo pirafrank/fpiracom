@@ -1,0 +1,31 @@
+---
+layout: default
+custom_css:
+- "pages/news"
+---
+
+<div class="big_container">
+  <main id="main" class="container reading_container">
+
+    <article class="news-item no-card">
+      <div class="news-item-title">
+        {% if page.np %}<span class="news-item-new-project">New project</span>{% endif %}
+      </div>
+      <div class="news-item-title">
+        <h1>{{ page.title | smartify }}</h1>
+      </div>
+      <div class="news-date">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      </div>
+      <br>
+      <div class="entry">
+        {{ content }}
+      </div>
+    </article>
+
+    <p class="news-back-link">
+      <a href="{{ '/news/' | relative_url }}">All news and updates</a>
+    </p>
+
+  </main>
+</div>

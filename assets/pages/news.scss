@@ -29,6 +29,10 @@
     margin: 0;
     padding: 0;
   }
+
+  strong {
+    font-weight: $bold !important;
+  }
 }
 
 .news-item-new-project {

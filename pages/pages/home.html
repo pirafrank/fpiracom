@@ -56,7 +56,7 @@ in_search: false
           {% for item in news_items limit: site.home.max_news %}
           <article class="news-item">
             <div class="news-item-title">
-              {% if item.np %}<span class="news-item-new-project">New project</span>{% endif %}<h2>{{ item.title }}</h2>
+              {% if item.np %}<span class="news-item-new-project">New project</span>{% endif %}<strong>{{ item.title }}</strong>
             </div>
             <div class="entry">{{ item.content }}</div>
             <div class="news-date">{{ item.date | date: "%B %-d, %Y" }}</div>

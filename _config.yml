@@ -91,6 +91,9 @@ collections:
   news:
     output: true
     permalink: /news/:name/
+  news_xr:
+    output: true
+    permalink: /xr/:name/
 
 # Default values
 # has_fa: enable font-awesome
@@ -123,6 +126,13 @@ defaults:
     scope:
       path: ""
       type: "news"
+    values:
+      layout: "news-item"
+      toc: false
+  -
+    scope:
+      path: ""
+      type: "news_xr"
     values:
       layout: "news-item"
       toc: false

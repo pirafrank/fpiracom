@@ -1,0 +1,19 @@
+---
+layout: updates
+permalink: /xr/
+title: XR Updates and News
+description: "What's new and worth a look in the AR/VR/MR world"
+custom_css: "pages/news"
+rss_url: "/xr/feed.xml"
+---
+
+{% assign xr_items = site.news_xr | sort: "date" | reverse %}
+{% for item in xr_items %}
+  <article class="news-item">
+    <div class="news-item-title">
+      {% if item.np %}<span class="news-item-new-project">New project</span>{% endif %}<strong>{{ item.title }}</strong>
+    </div>
+    <div class="entry">{{ item.content }}</div>
+    <div class="news-date">{{ item.date | date: "%B %-d, %Y" }}</div>
+  </article>
+{% endfor %}

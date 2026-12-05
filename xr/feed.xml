@@ -1,0 +1,34 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>{{ site.name | xml_escape }} - XR News</title>
+    <link>{{ '/xr/' | absolute_url }}</link>
+    <description>XR updates and news from {{ site.name | xml_escape }}</description>
+    <language>en</language>
+    <pubDate>{{ site.time | date_to_rfc822 }}</pubDate>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    <image>
+      <title>{{ site.name }}</title>
+      <url>{{ 'assets/favicons/favicon.png' | absolute_url }}</url>
+      <link>{{ '/xr/' | absolute_url }}</link>
+    </image>
+    <generator>Jekyll v{{ jekyll.version }}</generator>
+    {% assign sortedXr = site.news_xr | sort: 'date' | reverse %}
+    {% for item in sortedXr limit: site.feeds.entries %}
+      <item>
+        <title>{{ item.title | xml_escape }}</title>
+        {% assign desc = item.content | markdownify | strip_html | strip | xml_escape %}
+        <description>{{ desc }}</description>
+        <pubDate>{{ item.date | date_to_rfc822 }}</pubDate>
+        <link>{{ item.url | prepend: site.baseurl | prepend: site.url }}</link>
+        <guid isPermaLink="true">{{ item.url | prepend: site.baseurl | prepend: site.url }}</guid>
+        {% for tag in item.tags %}
+        <category>{{ tag | xml_escape }}</category>
+        {% endfor %}
+      </item>
+    {% endfor %}
+  </channel>
+</rss>

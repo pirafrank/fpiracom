@@ -14,6 +14,6 @@ rss_url: "/xr/feed.xml"
       {% if item.np %}<span class="news-item-new-project">New project</span>{% endif %}<strong>{{ item.title }}</strong>
     </div>
     <div class="entry">{{ item.content }}</div>
-    <div class="news-date">{{ item.date | date: "%B %-d, %Y" }}</div>
+    <div class="news-date">{{ item.date | date: "%B %-d, %Y · %H:%M" }}</div>
   </article>
 {% endfor %}

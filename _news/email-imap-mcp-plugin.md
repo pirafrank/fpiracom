@@ -1,5 +1,5 @@
 ---
-date: 2026-11-26
+date: 2026-11-26 22:42:00 +0100
 title: email-imap-mcp-plugin
 np: true
 ---

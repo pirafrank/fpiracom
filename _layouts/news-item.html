@@ -15,7 +15,7 @@ custom_css:
         <h1>{{ page.title | smartify }}</h1>
       </div>
       <div class="news-date">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y · %H:%M" }}</time>
       </div>
       <br>
       <div class="entry">

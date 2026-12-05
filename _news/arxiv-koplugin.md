@@ -1,5 +1,5 @@
 ---
-date: 2026-11-10
+date: 2026-11-10 20:14:00 +0100
 title: arxiv.koplugin
 np: true
 ---

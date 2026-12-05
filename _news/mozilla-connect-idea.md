@@ -1,5 +1,5 @@
 ---
-date: 2025-12-31
+date: 2025-12-31 17:20:00 +0100
 title: Firefox containers idea
 ---
 

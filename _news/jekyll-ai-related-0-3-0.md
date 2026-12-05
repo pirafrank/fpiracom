@@ -1,5 +1,5 @@
 ---
-date: 2026-08-02
+date: 2026-08-02 08:53:00 +0200
 title: jekyll-ai-related 0.3.0
 ---
 

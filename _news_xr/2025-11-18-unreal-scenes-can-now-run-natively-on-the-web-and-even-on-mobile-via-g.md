@@ -1,6 +1,6 @@
 ---
 title: "Unreal scenes can now run natively on the web (and even on mobile) via #gaussiansplatting."
-date: 2025-11-18 00:00:00 +0100
+date: 2025-11-18 12:12:00 +0100
 ---
 
 Unreal scenes can now run natively on the web (and even on mobile) via #gaussiansplatting.

@@ -1,5 +1,5 @@
 ---
-date: 2026-07-12
+date: 2026-07-12 15:57:00 +0200
 title: Rust Audit Check Action
 np: true
 ---

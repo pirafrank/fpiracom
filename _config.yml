@@ -94,6 +94,9 @@ collections:
   news_xr:
     output: true
     permalink: /xr/:name/
+  news_ai:
+    output: true
+    permalink: /ai/:name/
 
 # Default values
 # has_fa: enable font-awesome

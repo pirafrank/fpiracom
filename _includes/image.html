@@ -1,8 +1,18 @@
 {% assign alt_text = include.alt | default: include.desc %}
+{% assign url_value = include.url %}
+{% assign url_head = url_value | slice: 0, 4 %}
+{% assign url_first = url_value | slice: 0, 1 %}
+{% if url_head == 'http' %}
+  {% assign image_url = url_value %}
+{% elsif url_first == '/' %}
+  {% assign image_url = site.baseurl | append: url_value %}
+{% else %}
+  {% assign image_url = site.baseurl | append: '/static/postimages/' | append: url_value %}
+{% endif %}
 <figure class="image">
   <div style="display:flex; flex-direction: column; align-items: center">
-    <a href="{{ site.baseurl }}{{ include.url }}" class="glightbox">
-      <img src="{{ site.baseurl }}{{ include.url }}" alt="{{ alt_text }}">
+    <a href="{{ image_url }}" class="glightbox">
+      <img src="{{ image_url }}" alt="{{ alt_text }}">
     </a>
     {% if include.link and include.desc %}
       <figcaption>

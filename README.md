@@ -244,7 +244,7 @@ credits="https://pixabay.com/users/markusspiske-670330/"
 
 attribute|type|required|use
 ---|---|---|---
-`url`|URL path|yes|image url relative path, prepended by `{{ site.baseurl }}`
+`url`|URL|yes|absolute URL (starts with `http`) used as-is, site-root-relative path (starts with `/`), or path relative to `static/postimages/`; rendered site-relative (`site.baseurl` prepended, with `/static/postimages/` inserted for relative paths)
 `alt`|text|if no `desc`|alt text
 `desc`|text|if no `alt`|image caption. Also alt text if `alt` is not specified
 `link`|URL|no|if your caption needs to point to a url, this will be the link to it

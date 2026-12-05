@@ -21,7 +21,7 @@ First of all I created an account on AWS. They give you 12-month [free tier](htt
 
 Configure AWS is easy and flexible. I created a bucket in seconds and (mandatory) enabled the *static file hosting* option  for it (read more about [here](https://docs.aws.amazon.com/AmazonS3/latest/dev/HowDoIWebsiteConfiguration.html)).
 
-Next, I've created two IAM roles, one admin with full access to S3 and one to set with access to only the said bucket. JSON-based policies are very powerful and provide fine-grained access control. Head over [here](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_examples.html#iam-policy-example-s3) to know how to setup an IAM role with read and write access to a specific bucket. I made available the policy I use [here]({{ site.baseurl }}/static/postfiles/my-jekyll-workflow-part3/policy).
+Next, I've created two IAM roles, one admin with full access to S3 and one to set with access to only the said bucket. JSON-based policies are very powerful and provide fine-grained access control. Head over [here](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_examples.html#iam-policy-example-s3) to know how to setup an IAM role with read and write access to a specific bucket. I made available the policy I use [here]({{ site.baseurl }}/static/postimages/my-jekyll-workflow-part3/policy).
 
 ### Uploading statics to S3
 

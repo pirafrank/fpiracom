@@ -374,7 +374,7 @@ where `2016-09-13-my-jekyll-workflow-part1` is the filename in `_posts` dir with
 Anything else can be linked like:
 
 ```text
-{% link static/postfiles/my-jekyll-workflow-part3/policy.txt %}
+{% link static/postimages/my-jekyll-workflow-part3/policy.txt %}
 ```
 
 which specifies the full path from Jekyll root folder to the file, including filename and extension.

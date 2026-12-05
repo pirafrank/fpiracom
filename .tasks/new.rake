@@ -63,7 +63,7 @@ credits="https://pixabay.com/users/johndoe-123/"
 
 [some text for relative link]({% post_url 2016-09-13-my-jekyll-workflow-part1 %})
 
-{% link static/postfiles/my-jekyll-workflow-part3/policy.txt %}
+{% link static/postimages/my-jekyll-workflow-part3/policy.txt %}
 
 [Some external link]({{ site.data.external.awesomelink }}){:target="_blank"}{:rel="noopener noreferrer"}
 

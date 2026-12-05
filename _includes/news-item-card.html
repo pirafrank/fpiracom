@@ -1,0 +1,7 @@
+<article class="news-item">
+  <div class="news-item-title">
+    {% if item.np %}<span class="news-item-new-project">New project</span>{% endif %}<strong>{{ item.title }}</strong>
+  </div>
+  <div class="entry">{{ item.content }}</div>
+  <div class="news-date">{{ item.date | date: "%B %-d, %Y · %H:%M" }}</div>
+</article>

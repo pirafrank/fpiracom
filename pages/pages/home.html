@@ -54,13 +54,7 @@ in_search: false
         <div class="home-card-list">
           {% assign news_items = site.news | sort: "date" | reverse %}
           {% for item in news_items limit: site.home.max_news %}
-          <article class="news-item">
-            <div class="news-item-title">
-              {% if item.np %}<span class="news-item-new-project">New project</span>{% endif %}<strong>{{ item.title }}</strong>
-            </div>
-            <div class="entry">{{ item.content }}</div>
-            <div class="news-date">{{ item.date | date: "%B %-d, %Y · %H:%M" }}</div>
-          </article>
+          {% include news-item-card.html %}
           {% endfor %}
         </div>
       </div>
@@ -102,6 +96,42 @@ in_search: false
         <p>
           <span class="low-links">
             Read <a href="{{ site.baseurl }}/blog/">all blog posts</a>.
+          </span>
+        </p>
+      </div>
+
+      <div class="resources">
+        <div class="sectionTitle">XR news</div>
+        <div class="home-card-list">
+          {% assign xr_items = site.news_xr | sort: "date" | reverse %}
+          {% for item in xr_items limit: 3 %}
+          {% include news-item-card.html %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div>
+        <p>
+          <span class="low-links">
+            Read all <a href="{{ site.baseurl }}/xr/">XR news</a>.
+          </span>
+        </p>
+      </div>
+
+      <div class="resources">
+        <div class="sectionTitle">AI news</div>
+        <div class="home-card-list">
+          {% assign ai_items = site.news_ai | sort: "date" | reverse %}
+          {% for item in ai_items limit: 3 %}
+          {% include news-item-card.html %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div>
+        <p>
+          <span class="low-links">
+            Read all <a href="{{ site.baseurl }}/ai/">AI news</a>.
           </span>
         </p>
       </div>

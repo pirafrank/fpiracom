@@ -70,3 +70,7 @@ _substack
 .wrangler
 .dev.vars
 
+# moved _drafts to another repo
+_drafts
+static/draftimages
+

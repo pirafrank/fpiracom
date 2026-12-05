@@ -7,7 +7,11 @@
 {% elsif url_first == '/' %}
   {% assign image_url = site.baseurl | append: url_value %}
 {% else %}
+  {% if page.draft or page.layout == 'draft' %}
+  {% assign image_url = site.baseurl | append: '/static/draftimages/' | append: url_value %}
+{% else %}
   {% assign image_url = site.baseurl | append: '/static/postimages/' | append: url_value %}
+{% endif %}
 {% endif %}
 <figure class="image">
   <div style="display:flex; flex-direction: column; align-items: center">

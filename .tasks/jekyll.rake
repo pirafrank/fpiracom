@@ -8,6 +8,13 @@ task :serve do
   sh "bundle exec jekyll serve --livereload --future --drafts"
 end
 
+# Binds to all interfaces so the site is reachable from outside the process
+# namespace (Docker port publishing) and from other hosts on the LAN.
+desc "live website server like serve, but bound to 0.0.0.0"
+task :'serve-all' do
+  sh "bundle exec jekyll serve --livereload --future --drafts --host 0.0.0.0"
+end
+
 desc "remove _site dir, then build website"
 task :build => :clean do
   args = ARGV

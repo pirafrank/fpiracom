@@ -32,6 +32,8 @@ npm install
 1. **Deploy the Worker:**
    ```bash
    npm run deploy
+   # or
+   ./deploy.sh
    ```
 
 2. **Provision secrets:**

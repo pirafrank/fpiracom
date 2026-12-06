@@ -5,6 +5,7 @@ import {
   buildFilePath,
   buildJekyllMarkdown,
   formatDateInTimezone,
+  formatDateTimeInTimezone,
   parseAllowedCollections,
   parseIncomingCommand,
   parsePostContent,
@@ -80,12 +81,12 @@ describe("parsePostContent & buildJekyllMarkdown", () => {
       body: "A tool for agents.",
     });
 
-    const md = buildJekyllMarkdown(post!, "2026-12-03");
+    const md = buildJekyllMarkdown(post!, "2026-12-03 20:14:00 +0100");
     assert.equal(
       md,
       [
         "---",
-        "date: 2026-12-03",
+        "date: 2026-12-03 20:14:00 +0100",
         'title: "checkhealth"',
         "np: true",
         'tags: ["rust", "cli"]',
@@ -146,9 +147,24 @@ describe("parsePostContent & buildJekyllMarkdown", () => {
     assert.equal(decoded, sample);
   });
 
-  it("formats dates in Europe/Rome timezone", () => {
-    const utcLateNight = new Date("2026-12-03T23:30:00Z"); // 00:30 on Dec 4 in Europe/Rome
+  it("formats dates and date-times in Europe/Rome timezone", () => {
+    const utcLateNight = new Date("2026-12-03T23:30:05Z"); // 00:30:05 on Dec 4 in Europe/Rome (+0100)
     assert.equal(formatDateInTimezone(utcLateNight, "Europe/Rome"), "2026-12-04");
+    assert.equal(
+      formatDateTimeInTimezone(utcLateNight, "Europe/Rome"),
+      "2026-12-04 00:30:05 +0100",
+    );
+
+    const summerDst = new Date("2026-08-02T06:53:00Z"); // 08:53:00 in Europe/Rome (+0200)
+    assert.equal(
+      formatDateTimeInTimezone(summerDst, "Europe/Rome"),
+      "2026-08-02 08:53:00 +0200",
+    );
+
+    assert.equal(
+      formatDateTimeInTimezone(summerDst, "Invalid/Timezone"),
+      "2026-08-02 06:53:00 +0000",
+    );
   });
 });
 

@@ -174,6 +174,7 @@ describe("Telegram publisher worker", () => {
     const decoded = new TextDecoder().decode(
       Uint8Array.from(atob(addition.contents), (c) => c.charCodeAt(0)),
     );
+    assert.match(decoded, /^---\ndate: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} [+-]\d{4}\n/);
     assert.match(decoded, /title: "Agent Tool"/);
     assert.match(decoded, /np: true/);
     assert.match(decoded, /tags: \["ai"\]/);

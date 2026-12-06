@@ -3,6 +3,7 @@ import {
   buildFilePath,
   buildJekyllMarkdown,
   formatDateInTimezone,
+  formatDateTimeInTimezone,
   parseAllowedCollections,
   parseIncomingCommand,
   parsePostContent,
@@ -69,9 +70,11 @@ async function publishPost(
     };
   }
 
-  const dateStr = formatDateInTimezone(now, env.TIMEZONE || "Europe/Rome");
+  const timeZone = env.TIMEZONE || "Europe/Rome";
+  const dateStr = formatDateInTimezone(now, timeZone);
+  const dateTimeStr = formatDateTimeInTimezone(now, timeZone);
   const filePath = buildFilePath(collection, post.title, dateStr);
-  const markdown = buildJekyllMarkdown(post, dateStr);
+  const markdown = buildJekyllMarkdown(post, dateTimeStr);
 
   const result = await publishFileToGitHub(env, {
     filePath,

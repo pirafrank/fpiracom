@@ -286,6 +286,43 @@ export function formatDateInTimezone(date: Date, timeZone = "Europe/Rome"): stri
   }
 }
 
+function formatOffset(timeZoneName: string | undefined): string {
+  if (!timeZoneName || timeZoneName === "GMT" || timeZoneName === "UTC") {
+    return "+0000";
+  }
+  const match = timeZoneName.match(/^(?:GMT|UTC)([+-])(\d{1,2})(?::?(\d{2}))?$/);
+  if (!match) {
+    return "+0000";
+  }
+  const [, sign, hours, minutes = "00"] = match;
+  return `${sign}${hours.padStart(2, "0")}${minutes.padStart(2, "0")}`;
+}
+
+export function formatDateTimeInTimezone(date: Date, timeZone = "Europe/Rome"): string {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+      timeZoneName: "longOffset",
+    }).formatToParts(date);
+
+    const get = (type: Intl.DateTimeFormatPartTypes): string =>
+      parts.find((p) => p.type === type)?.value ?? "";
+
+    const offset = formatOffset(get("timeZoneName"));
+    return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")}:${get("second")} ${offset}`;
+  } catch {
+    const iso = date.toISOString();
+    return `${iso.slice(0, 10)} ${iso.slice(11, 19)} +0000`;
+  }
+}
+
 export function buildFilePath(collection: string, title: string, dateStr: string): string {
   const slug = slugify(title);
   return `_${collection}/${dateStr}-${slug}.md`;

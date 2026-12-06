@@ -21,6 +21,12 @@
     <link rel="pingback" href="https://webmention.io/{{ site.domain }}/xmlrpc">
     <link rel="webmention" href="https://webmention.io/{{ site.domain }}/webmention">
 
+    <!-- IndieAuth + Micropub -->
+    <link rel="indieauth-metadata" href="https://micropub.fpira.com/.well-known/oauth-authorization-server">
+    <link rel="authorization_endpoint" href="https://micropub.fpira.com/auth">
+    <link rel="token_endpoint" href="https://micropub.fpira.com/token">
+    <link rel="micropub" href="https://micropub.fpira.com/micropub">
+
     <!-- favicons and theme meta -->
     <!-- IE -->
     <link rel="shortcut icon" type="image/x-icon" href="{{ site.baseurl }}/assets/favicons/favicon.png" />

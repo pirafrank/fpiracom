@@ -1,0 +1,162 @@
+//
+// THEME VARIABLES (Light & Dark)
+//
+
+@use "variables" as *;
+
+:root {
+  color-scheme: light dark;
+
+  --bg-primary: #{$white};
+  --bg-secondary: #{$lightestGray};
+  --bg-tertiary: #{$lighterGray};
+  --bg-masthead: #{$darkerGray};
+  --bg-accent: #{$darkBlue};
+  --bg-selection: #fef8c0;
+
+  --text-primary: #{$darkGray};
+  --text-heading: #{$darkestGray};
+  --text-strong: #{$darkerGray};
+  --text-muted: #{$gray};
+  --text-subtle: #{$lightGray};
+  --text-inverse: #{$white};
+  --text-selection: #{$black};
+
+  --link-color: #{$darkBlue};
+
+  --border-subtle: #{$lightestGray};
+  --border-default: #{$lighterGray};
+  --border-strong: #{$gray};
+  --border-contrast: #{$darkerGray};
+  --border-toc: #e8e8e8;
+  --accordion-border: rgba(0, 0, 0, 0.25);
+
+  --inline-code-bg: #f6f8fa;
+  --inline-code-fg: #24292f;
+  --inline-code-border: rgba(27, 31, 36, 0.15);
+
+  --code-block-bg: #0d1117;
+  --code-block-border: transparent;
+
+  --theme-toggle-bg: #{$white};
+  --theme-toggle-fg: #{$darkerGray};
+  --theme-toggle-border: #dddddd;
+  --theme-toggle-shadow: rgba(0, 0, 0, 0.15);
+}
+
+@mixin dark-theme-vars {
+  color-scheme: dark;
+
+  --bg-primary: #1e1f22;
+  --bg-secondary: #2a2c30;
+  --bg-tertiary: #34373c;
+  --bg-masthead: #17181b;
+  --bg-accent: #8f392b;
+  --bg-selection: #3d4f66;
+
+  --text-primary: #d8dce2;
+  --text-heading: #f2f4f7;
+  --text-strong: #eceff4;
+  --text-muted: #9da3ae;
+  --text-subtle: #767c87;
+  --text-inverse: #ffffff;
+  --text-selection: #f2f4f7;
+
+  --link-color: #e87a66;
+
+  --border-subtle: #2f3136;
+  --border-default: #3b3e44;
+  --border-strong: #565a63;
+  --border-contrast: #9da3ae;
+  --border-toc: #3b3e44;
+  --accordion-border: rgba(255, 255, 255, 0.15);
+
+  --inline-code-bg: #2a2c30;
+  --inline-code-fg: #eceff4;
+  --inline-code-border: #3b3e44;
+
+  --code-block-bg: #141518;
+  --code-block-border: #3b3e44;
+
+  --theme-toggle-bg: #2a2c30;
+  --theme-toggle-fg: #eceff4;
+  --theme-toggle-border: #3b3e44;
+  --theme-toggle-shadow: rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  @include dark-theme-vars;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-theme-vars;
+  }
+}
+
+//
+// Floating theme toggle button
+//
+
+.theme-toggle {
+  position: fixed;
+  left: 32px;
+  bottom: 32px;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--theme-toggle-border);
+  background-color: var(--theme-toggle-bg);
+  color: var(--theme-toggle-fg);
+  box-shadow: 0 2px 8px var(--theme-toggle-shadow);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 2px;
+  }
+
+  .theme-icon-sun {
+    display: none;
+  }
+
+  .theme-icon-moon {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  .theme-icon-sun {
+    display: block;
+  }
+
+  .theme-icon-moon {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle {
+    .theme-icon-sun {
+      display: block;
+    }
+
+    .theme-icon-moon {
+      display: none;
+    }
+  }
+}

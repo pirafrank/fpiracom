@@ -9,7 +9,7 @@
 
 .posts > .post {
   padding-bottom: 2em;
-  border-bottom: 1px solid $lightestGray;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .posts > .post:last-child {
@@ -36,9 +36,9 @@
 
   blockquote {
     margin: 1.8em .8em;
-    border-left: 2px solid $gray;
+    border-left: 2px solid var(--border-strong);
     padding: 0.1em 1em;
-    color: $gray;
+    color: var(--text-muted);
     //font-size: 22px;
     font-style: italic;
   }
@@ -48,7 +48,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    color: $darkerGray;
+    color: var(--text-strong);
     font-family: $defaultSansSerif;
     font-weight: $bold;
 
@@ -68,7 +68,7 @@
   h5 { // use it for citations and to put some text in the spotlight
     text-align: left;
     font-family: $defaultSansSerifBody;
-    color: $lightGray;
+    color: var(--text-subtle);
     font-size: 26px;
     font-style: italic;
     margin-right: 16%;
@@ -78,7 +78,7 @@
     padding-left: 10px;
     border-width: 0px 0px 0px 2px;
     border-style: solid;
-    border-color: $gray;
+    border-color: var(--border-strong);
   }
 
   .post-title { // edit appearance of post title
@@ -90,7 +90,7 @@
       font-family: $defaultSerif;
       font-weight: $normal;
       letter-spacing: -0.03em;
-      color: $darkerGray;
+      color: var(--text-strong);
       line-height: 1.2;
 
       @include mobile {
@@ -107,7 +107,7 @@
       font-size: 20px;
       font-style: italic;
       font-weight: normal;
-      color: $gray;
+      color: var(--text-muted);
       @include mobile {
         font-size: 18px;
       }
@@ -115,11 +115,11 @@
   }
 
   .post-updates {
-    background-color: $lightestGray;
+    background-color: var(--bg-secondary);
     padding: 20px 20px;
     margin-bottom: 1.5em;
     border-radius: $cardBorderRadius;
-    color: $darkGray;
+    color: var(--text-primary);
     font-size: 15px;
 
     strong:first-of-type {
@@ -136,8 +136,8 @@
     }
 
     p > code {
-      background-color: $darkGray;
-      color: $white;
+      background-color: var(--bg-tertiary);
+      color: var(--text-strong);
     }
 
   }
@@ -146,12 +146,12 @@
       font-size: 15px;
       font-style: normal;
       font-weight: normal;
-      color: $gray;
+      color: var(--text-muted);
       line-height: 1.9;
       font-family: $defaultSansSerif;
 
       a {
-        color: $darkBlue;
+        color: var(--link-color);
       }
 
       @include mobile {
@@ -173,9 +173,9 @@
 .category {
   blockquote {
     margin: 1.8em .8em;
-    border-left: 2px solid $gray;
+    border-left: 2px solid var(--border-strong);
     padding: 0.1em 1em;
-    color: $gray;
+    color: var(--text-muted);
     font-size: 22px;
     font-style: italic;
   }

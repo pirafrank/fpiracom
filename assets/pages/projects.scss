@@ -19,28 +19,23 @@
   flex-direction: column;
   min-height: 100%;
   overflow: hidden;
-  background: $lightestGray;
+  background: var(--bg-secondary);
   border-radius: $cardBorderRadius;
 }
 
 .pinned-project-image-link {
   display: block;
   text-decoration: none;
-
-  &.darkmode-ignore {
-    display: block;
-    isolation: isolate;
-  }
 }
 
 .pinned-project-image {
   display: block;
   min-height: 10rem;
-  background-color: $lighterGray;
+  background-color: var(--bg-tertiary);
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  border-bottom: 1px solid $lighterGray;
+  border-bottom: 1px solid var(--border-default);
 }
 
 .pinned-project-content {
@@ -53,7 +48,7 @@
     line-height: 1.25;
 
     a {
-      color: $darkBlue;
+      color: var(--link-color);
       text-decoration: none;
 
       &:hover {
@@ -64,7 +59,7 @@
 
   p {
     margin: 0;
-    color: $gray;
+    color: var(--text-muted);
     font-size: 0.95rem;
     line-height: 1.45;
   }

@@ -60,6 +60,18 @@
       <script src="https://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
     <![endif]-->
 
+    <!-- Theme initialization (runs before paint to prevent FOUC) -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Main CSS -->
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
 
@@ -91,6 +103,7 @@
     <script type="text/javascript" src="{{ site.baseurl }}/assets/vendor/velocity/velocity.min.js" defer ></script>
     <script type="text/javascript" src="{{ site.baseurl }}/assets/js/page_anchors.js" defer ></script>
     <script type="text/javascript" src="{{ site.baseurl }}/assets/js/sharing-buttons.js" defer></script>
+    <script type="text/javascript" src="{{ site.baseurl }}/assets/js/theme-toggle.js" defer></script>
 
     <!-- Page-specific scripts -->
     {% if layout.custom_js %}

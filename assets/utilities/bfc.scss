@@ -27,15 +27,15 @@ p {
     padding: 7px 15px 7px 15px;
     border-width: 2px;
     border-style: solid;
-    border-color: $lighterGray;
+    border-color: var(--border-default);
     background-color: transparent;
-    color: $darkerGray;
+    color: var(--text-strong);
     width: 220px;
 
     &:hover, &:active {
-        background-color: $darkerGray;
-        border-color: $darkerGray;
-        color: $white;
+        background-color: var(--border-contrast);
+        border-color: var(--border-contrast);
+        color: var(--bg-primary);
     }
 
     @include mobile {
@@ -44,7 +44,7 @@ p {
 }
 
 .vertical-line {
-    border-left: 0px solid $darkGray;
+    border-left: 0px solid var(--text-primary);
     padding-left: 20px;
 
     @include mobile {

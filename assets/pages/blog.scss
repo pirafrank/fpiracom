@@ -10,7 +10,7 @@
 .blog-page-options {
   h5 {
     font-size: 20px;
-    color: $gray;
+    color: var(--text-muted);
     @include mobile {
       font-size: 18px;
     }
@@ -20,7 +20,7 @@
 .blog-entry {
   padding: 16px 20px;
   margin: 20px 0 25px;
-  border: 1px solid $lighterGray;
+  border: 1px solid var(--border-default);
   border-radius: $cardBorderRadius;
 
     @include mobile {
@@ -40,7 +40,7 @@
   a {
     font-family: $defaultSerif;
     font-size: 1.15em;
-    color: $darkerGray;
+    color: var(--text-strong);
   }
 }
 
@@ -53,17 +53,17 @@
 .blog-entry-details {
   margin-top: 0.75em;
   padding-top: 0.65em;
-  border-top: 1px solid $lightGray;
+  border-top: 1px solid var(--border-default);
   font-family: $defaultSansSerif;
   font-size: 0.85em;
-  color: $gray;
+  color: var(--text-muted);
 }
 
 .blog-entry-details-thin {
   padding-top: 3px;
   font-family: $defaultSansSerif;
   font-size: 0.85em;
-  color: $gray;
+  color: var(--text-muted);
   line-height: 2.0em;
 }
 
@@ -72,5 +72,5 @@
   padding-top: 0.65em;
   font-family: $defaultSansSerif;
   font-size: 0.85em;
-  color: $gray;
+  color: var(--text-muted);
 }

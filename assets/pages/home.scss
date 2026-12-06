@@ -9,7 +9,7 @@ body {
 
 h1 {
   font-weight: normal;
-  color: $white;
+  color: var(--text-inverse);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -27,15 +27,15 @@ h1, h2, h3, h4, h5, h6 {
   background-repeat: no-repeat;
   background-position: center center;
   */
-  background-color: $white;
+  background-color: var(--bg-primary);
 }
 
 .header {
   a {
-    color: $darkGray;
+    color: var(--text-primary);
     text-decoration: underline;
     &:hover, &:active {
-      color: $darkGray;
+      color: var(--text-primary);
     }
   }
 }
@@ -128,7 +128,7 @@ h1, h2, h3, h4, h5, h6 {
 .whisper {
   font-size: 14px;
   font-weight: normal;
-  color: $lightGray;
+  color: var(--text-subtle);
   line-height: 1.4;
 }
 
@@ -143,7 +143,7 @@ h1, h2, h3, h4, h5, h6 {
   */
 
   a {
-    color: $gray;
+    color: var(--text-muted);
     // hover color is inherited .header
   }
 }
@@ -154,7 +154,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .middle {
   text-align: center;
-  background-color: $darkBlue; //$darkBlue
+  background-color: var(--bg-accent); //$darkBlue
   padding: 20px 0px 20px 0px;
 }
 
@@ -177,9 +177,9 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: $thin;
 
   * {
-    color: $white;
+    color: var(--text-inverse);
     &:hover, &:active {
-      color: $white;
+      color: var(--text-inverse);
     }
   }
 
@@ -197,7 +197,7 @@ h1, h2, h3, h4, h5, h6 {
     a {
       width: 120px;
       background-color: transparent;
-      border: 1px solid $lightestGray;
+      border: 1px solid var(--text-inverse);
       -webkit-border-radius: 5px;
       -moz-border-radius: 5px;
       border-radius: 5px;
@@ -211,9 +211,9 @@ h1, h2, h3, h4, h5, h6 {
         display: table;
 
         &:active {
-          background-color: $white;
-          border-color: $white;
-          color: $darkBlue;
+          background-color: var(--text-inverse);
+          border-color: var(--text-inverse);
+          color: var(--bg-accent);
         }
       }
     }
@@ -236,7 +236,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .line-separator {
   //height: 1px;
-  border: 1px solid $lighterGray;
+  border: 1px solid var(--border-default);
 }
 
 //
@@ -261,10 +261,10 @@ h1, h2, h3, h4, h5, h6 {
   padding-bottom: 20px;
 
   p {
-    color: $darkGray;
+    color: var(--text-primary);
   }
   p > a {
-    color: $darkGray;
+    color: var(--text-primary);
   }
 
   @include mobile {
@@ -315,7 +315,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 16px;
   //font-weight: $normal;
   line-height: 1.5em;
-  border: 1px solid $lighterGray;
+  border: 1px solid var(--border-default);
   border-radius: $cardBorderRadius;
 
   @include mobile {
@@ -339,11 +339,11 @@ h1, h2, h3, h4, h5, h6 {
 
   a {
     text-decoration: none;
-    color: $darkerGray;
+    color: var(--text-strong);
 
     &:hover, &:focus {
       text-decoration: underline;
-      color: $darkerGray;
+      color: var(--text-strong);
 
       @include mobile {
         text-decoration: none;
@@ -351,17 +351,17 @@ h1, h2, h3, h4, h5, h6 {
     }
 
     &:visited {
-      color: $darkerGray;
+      color: var(--text-strong);
     }
   }
 }
 
 .newsDate {
   font-size: 0.85em;
-  color: $gray;
+  color: var(--text-muted);
   margin-top: 0.75em;
   padding-top: 0.65em;
-  border-top: 1px solid $lightGray;
+  border-top: 1px solid var(--border-default);
 
 }
 
@@ -409,10 +409,10 @@ h1, h2, h3, h4, h5, h6 {
 //
 
 .grayLinks {
-  color: $darkGray;
+  color: var(--text-primary);
   //font-size: 14px;
 
   &:hover, &:focus {
-    color: $darkGray;
+    color: var(--text-primary);
   }
 }

@@ -27,12 +27,12 @@
 .monospaced {
   font-family: $defaultMonospaced;
   font-style: normal !important;
-  color: $gray;
+  color: var(--text-muted);
 }
 
 .grayed {
   font-style: normal;
-  color: $gray;
+  color: var(--text-muted);
 }
 
 .text-smaller {
@@ -45,12 +45,12 @@
 
 .whisper-text {
   font-size: 0.8em;
-  color: $gray;
+  color: var(--text-muted);
 }
 
 .line-separator {
   height: 1px;
-  border-bottom: 1px solid $lightestGray;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .safe-email {
@@ -59,7 +59,7 @@
     font-style: normal;
     border-color: transparent;
     border-radius: 2px;
-    background-color: $lightestGray;
+    background-color: var(--bg-secondary);
     margin: 1px;
     padding: 1px;
   }
@@ -67,47 +67,47 @@
 
 .corner-btn {
   position: fixed;
-  background: $white;
-  border: 1px solid $lightestGray;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
   border-radius: $buttonBorderRadius;
   padding: 3px 9px 3px 9px;
 
   a {
     font-size: 14px;
     font-family: $defaultSansSerif;
-    color: $gray;
+    color: var(--text-muted);
   }
 }
 
 .tag-chip {
   font-size: 0.8em;
-  background-color: $lightestGray;
+  background-color: var(--bg-secondary);
   padding: 3px 8px 3px 8px;
   margin-right: 5px;
   border-radius: $buttonBorderRadius;
-  color: $darkerGray;
+  color: var(--text-strong);
   text-decoration: none;
   a {
     font-size: 0.9rem;
-    color: $darkBlue;
+    color: var(--link-color);
   }
 }
 
 .link-chip {
   font-size: 0.8em;
-  background-color: $white;
+  background-color: var(--bg-primary);
   padding: 3px 8px 3px 8px;
   margin-right: 5px;
   border-radius: $buttonBorderRadius;
-  border: 1px solid $darkerGray;
-  color: $darkerGray;
+  border: 1px solid var(--border-contrast);
+  color: var(--text-strong);
   text-decoration: none;
   a {
     font-size: 0.8rem;
-    color: $darkerGray;
+    color: var(--text-strong);
     text-decoration: none;
     &:hover {
-      color: $darkBlue;
+      color: var(--link-color);
       text-decoration: none;
     }
   }

@@ -19,9 +19,9 @@
 //
 
 .wrapper-masthead {
-  background-color: $darkerGray; // change color of navbar
+  background-color: var(--bg-masthead); // change color of navbar
+  border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 0px;
-  isolation: isolate;
 }
 
 .masthead {
@@ -128,7 +128,7 @@
     left: 0;
     right: 0;
     width: 100%; // Ensure full width
-    background-color: $darkerGray;
+    background-color: var(--bg-masthead);
     z-index: 25; // Between hamburger and content
     margin-top: 0;
     margin-left: 0; // Reset any margins
@@ -273,10 +273,10 @@
   a {
     margin-left: 0.5em;
     margin-right: 0.5em;
-    color: $gray;
+    color: var(--text-muted);
 
     &:hover, &:focus {
-      color: $darkGray;
+      color: var(--text-primary);
       text-decoration: none;
     }
   }

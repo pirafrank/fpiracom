@@ -4,11 +4,11 @@
 @use "variables" as * ;
 
 .gray-panel {
-  background-color: $lightestGray;
+  background-color: var(--bg-secondary);
 }
 
 .white-panel {
-  background-color: $white;
+  background-color: var(--bg-primary);
 }
 
 .project {
@@ -31,7 +31,7 @@
     font-family: $defaultSansSerif;
     font-weight: $normal;
     letter-spacing: -0.05em;
-    color: $darkerGray;
+    color: var(--text-strong);
     line-height: 1.2;
   }
 }
@@ -42,7 +42,7 @@
   b {
     font-size: 18px;
     font-weight: normal;
-    color: $gray;
+    color: var(--text-muted);
     @include mobile {
       font-size: 20px;
     }

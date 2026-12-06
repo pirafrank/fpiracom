@@ -9,7 +9,7 @@
   //border-top: 1px solid #ddd; // original ugly stuff
   //border-bottom: 1px solid #ddd; // original ugly stuff
   margin-top: 4em;
-  background-color: $lightestGray;
+  background-color: var(--bg-secondary);
 }
 
 .footer-links {
@@ -18,7 +18,7 @@
   font-family: $defaultSansSerif;
   font-size: 14px;
   line-height: 1.4;
-  color: $gray;
+  color: var(--text-muted);
   text-align: left;
 
   @include mobile {
@@ -32,9 +32,9 @@
   }
 
   a {
-    color: $gray;
+    color: var(--text-muted);
     &:hover,&:focus {
-        color: $gray;
+        color: var(--text-muted);
     }
     @include mobile {
       line-height: 2em;
@@ -42,9 +42,9 @@
   }
 
   p {
-    color: $gray;
+    color: var(--text-muted);
     &:hover,&:focus {
-      color: $gray;
+      color: var(--text-muted);
     }
 
     @include mobile {

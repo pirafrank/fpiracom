@@ -14,7 +14,7 @@
   margin-top: 3em;
   margin-bottom: 2em;
   font-size: 14px;
-  color: $gray;
+  color: var(--text-muted);
 
   @include mobile {
     text-align: center;
@@ -26,10 +26,10 @@
   display: inline;
   width: 100%;
   border: 0px;
-  color: $gray;
+  color: var(--text-muted);
 
   &:hover {
-    background-color: $lightestGray;
+    background-color: var(--bg-secondary);
   }
 
   @include mobile {
@@ -55,7 +55,7 @@
       padding: 1rem 0.5rem 1rem 0.5rem;
       display: block;
       animation: fadeIn 0.3s ease-in-out;
-      border: 1px solid $lightestGray;
+      border: 1px solid var(--border-subtle);
       border-radius: $cardBorderRadius;
       line-height: 2.5rem;
     }
@@ -66,18 +66,18 @@
   display: block;
   width: 100%;
   padding: 0.5em;
-  background-color: $white;
-  color: $darkGray;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   text-align: center;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  border: 1px solid $gray;
+  border: 1px solid var(--border-strong);
   border-radius: $cardBorderRadius;
 
   &:hover {
-    background-color: $lightestGray;
-    border: 1px solid $darkBlue;
-    color: $darkBlue;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--link-color);
+    color: var(--link-color);
   }
 
   &::after {
@@ -91,7 +91,7 @@
   display: none;
   width: 100%;
   padding: 0.5em;
-  background-color: $white;
+  background-color: var(--bg-primary);
 }
 
 @keyframes fadeIn {

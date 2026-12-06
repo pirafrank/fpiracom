@@ -5,7 +5,7 @@
 
 .news-item {
   //background: $lightestGray;
-  border: 1px solid $lighterGray;
+  border: 1px solid var(--border-default);
   border-radius: $cardBorderRadius;
   margin: 20px 0 25px;
   padding: 20px;
@@ -39,7 +39,7 @@
     font-weight: $bold;
     font-family: inherit;
     letter-spacing: normal;
-    color: $darkGray;
+    color: var(--text-primary);
     line-height: 1.3;
     margin: 0;
     padding: 0;
@@ -54,10 +54,10 @@
   display: inline-block;
   margin: 0;
   padding: 3px 8px;
-  border: 1px solid $white;
+  border: 1px solid transparent;
   border-radius: $buttonBorderRadius;
-  color: $white;
-  background-color: $darkBlue;
+  color: var(--text-inverse);
+  background-color: var(--bg-accent);
   font-size: 0.75em;
   font-weight: normal;
   line-height: 1.4;
@@ -69,10 +69,10 @@
   margin: 0;
   font-size: 0.95em;
 
-  code {
-    color: #24292f;
-    background-color: #f6f8fa;
-    border: 1px solid rgba(27, 31, 36, 0.15);
+  :not(pre) > code {
+    color: var(--inline-code-fg);
+    background-color: var(--inline-code-bg);
+    border: 1px solid var(--inline-code-border);
     border-radius: 6px;
     padding: 0.15em 0.35em;
     font-size: 0.85em;
@@ -85,6 +85,6 @@
   font-size: 0.85em;
   margin-top: 0.75em;
   padding-top: 0.65em;
-  border-top: 1px solid $lightGray;
-  color: $gray;
+  border-top: 1px solid var(--border-default);
+  color: var(--text-muted);
 }

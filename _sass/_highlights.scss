@@ -26,7 +26,8 @@ $gh-gray-4: #6e7681;
 $gh-danger-fg: #f85149;
 
 .highlight {
-  background-color: $gh-bg-default;
+  background-color: var(--code-block-bg, $gh-bg-default);
+  border: 1px solid var(--code-block-border, transparent);
   color: $gh-fg-default;
   padding: 10px 10px 10px 12px;
   border-radius: 6px;
@@ -59,9 +60,21 @@ $gh-danger-fg: #f85149;
   background: $gh-blue-2;
 }
 
-// Lighter background when dark mode is activated
-.darkmode--activated .highlight {
-  background-color: #30363d !important;
+.highlight pre,
+.highlight pre.highlight,
+.highlight .highlight,
+.highlight .rouge-table,
+.highlight .rouge-table tr,
+.highlight .rouge-table td {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.highlight .rouge-gutter {
+  padding-right: 12px;
 }
 
 /* Code section */
@@ -83,8 +96,10 @@ code {
 }
 
 // Reset inline code styling inside code blocks
-.highlight code {
+.highlight code,
+pre code {
   background-color: transparent;
+  border: 0;
   padding: 0;
   border-radius: 0;
 }

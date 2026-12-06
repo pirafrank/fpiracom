@@ -55,23 +55,23 @@
 
 .btn-default {
     border-style: solid;
-    border-color: $lightestGray;
+    border-color: var(--border-subtle);
     background-color: transparent;
-    color: $darkBlue;
+    color: var(--link-color);
 
     &:hover {
-        border-color: $darkBlue;
+        border-color: var(--link-color);
     }
 
     &:active {
-        color: $white;
-        background-color: $darkBlue;
+        color: var(--text-inverse);
+        background-color: var(--bg-accent);
     }
 
     @include mobile {
         &:hover, &:active {
-            color: $white;
-            background-color: $darkBlue;
+            color: var(--text-inverse);
+            background-color: var(--bg-accent);
         }
     }
 }

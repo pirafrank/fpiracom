@@ -5,13 +5,13 @@
 
 .prj-button {
     border-style: solid;
-    border-color: $darkerGray;
+    border-color: var(--border-contrast);
     background-color: transparent;
-    color: $darkerGray;
+    color: var(--text-strong);
 
     &:hover, &:active {
-        background-color: $darkerGray;
-        color: $white;
+        background-color: var(--border-contrast);
+        color: var(--bg-primary);
     }
 }
 

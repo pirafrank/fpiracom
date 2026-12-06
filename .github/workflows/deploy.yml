@@ -23,6 +23,7 @@ on:
       - '.tasks/'
       - 'api/**/.yml'
       - 'api/**/.yaml'
+      - 'workers/**'
   # schedule is in UTC using cron syntax
   schedule:
     - cron: '45 8 * * *'

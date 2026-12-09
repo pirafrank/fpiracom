@@ -9,6 +9,7 @@
   border-radius: $cardBorderRadius;
   margin: 20px 0 25px;
   padding: 20px;
+  overflow-wrap: anywhere;
 }
 
 .no-card {
@@ -35,6 +36,7 @@
 
   h2 {
     flex: 1 1 auto;
+    min-width: 0;
     font-size: 1.1em;
     font-weight: $bold;
     font-family: inherit;
@@ -46,6 +48,7 @@
   }
 
   strong {
+    min-width: 0;
     font-weight: $bold !important;
   }
 }

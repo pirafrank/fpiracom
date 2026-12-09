@@ -317,6 +317,7 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.5em;
   border: 1px solid var(--border-default);
   border-radius: $cardBorderRadius;
+  overflow-wrap: anywhere;
 
   @include mobile {
     margin-right: 0em;

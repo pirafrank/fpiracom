@@ -10,6 +10,9 @@
   //border-bottom: 1px solid #ddd; // original ugly stuff
   margin-top: 4em;
   background-color: var(--bg-secondary);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 .footer-links {

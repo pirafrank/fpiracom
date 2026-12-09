@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="HandheldFriendly" content="True">
     <meta name="MobileOptimized" content="320">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ site.url | append: site.baseurl }}/sitemap.xml">
 
     <!-- rel me -->
@@ -37,7 +37,8 @@
     <link rel="manifest" href="{{ site.baseurl }}/manifest.json">
     <link rel="icon" href="{{ site.baseurl }}/assets/icons/fp/rounded/icon-152x152.png">
     <!-- theme-color defines the top bar color on Safari and Chrome mobile -->
-    <meta name="theme-color" content="#333333"/>
+    <meta name="theme-color" content="#333333" media="(prefers-color-scheme: light)"/>
+    <meta name="theme-color" content="#17181b" media="(prefers-color-scheme: dark)"/>
     <!-- Add to home screen for Safari on iOS-->
     <meta name="mobile-web-app-capable" content="yes"/>
     <meta name="apple-mobile-web-app-capable" content="yes"/>

@@ -123,6 +123,13 @@
   justify-content: center;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 
+  @include mobile {
+    left: 20px;
+    bottom: 84px;
+    left: calc(20px + env(safe-area-inset-left));
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
   &:hover {
     transform: translateY(-1px);
   }

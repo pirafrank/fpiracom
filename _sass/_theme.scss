@@ -104,6 +104,8 @@
 
 .theme-toggle {
   position: fixed;
+  left: 32px;
+  bottom: 32px;
   left: calc(32px + env(safe-area-inset-left));
   bottom: calc(32px + env(safe-area-inset-bottom));
   z-index: 40;

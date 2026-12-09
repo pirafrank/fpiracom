@@ -125,9 +125,9 @@
 
   @include mobile {
     left: 20px;
-    bottom: 84px;
+    bottom: 42px;
     left: calc(20px + env(safe-area-inset-left));
-    bottom: calc(84px + env(safe-area-inset-bottom));
+    bottom: calc(42px + env(safe-area-inset-bottom));
   }
 
   &:hover {

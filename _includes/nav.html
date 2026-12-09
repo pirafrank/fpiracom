@@ -1,22 +1,22 @@
-<span class="searchIcon mobile-hidden">
-    <a href="{{ site.baseurl }}/search"><img src="{{ site.baseurl }}/assets/icons/search.png"></a>
-</span>
-
-<!-- Place the hamburger at the end of the header to ensure it's on the right -->
-<input type="checkbox" id="nav-toggle" class="nav-toggle">
-<label for="nav-toggle" class="hamburger-menu">
-    <div class="bar"></div>
-    <div class="bar"></div>
-    <div class="bar"></div>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+<label for="nav-toggle" class="hamburger-menu" aria-label="Toggle navigation menu">
+  <span class="bar"></span>
+  <span class="bar"></span>
+  <span class="bar"></span>
 </label>
 
-<span class="nav" id="mobile-nav">
-    <a href="{{ site.baseurl }}/blog">BLOG</a>
-    <a href="{{ site.baseurl }}/projects">PROJECTS</a>
-    <a href="{{ site.baseurl }}/about">ABOUT</a>
-    <a href="{{ site.baseurl }}/contacts">CONTACTS</a>
-    <a class="searchIcon desktop-hidden smallscreen-hidden" href="{{ site.baseurl }}/search"><img src="{{ site.baseurl }}/assets/icons/search.png"></a>
-</span>
+<nav class="nav" id="mobile-nav" aria-label="Main navigation">
+  <a href="{{ site.baseurl }}/blog"{% if page.url contains '/blog' %} aria-current="page" class="is-active"{% endif %}>BLOG</a>
+  <a href="{{ site.baseurl }}/projects"{% if page.url contains '/projects' %} aria-current="page" class="is-active"{% endif %}>PROJECTS</a>
+  <a href="{{ site.baseurl }}/about"{% if page.url contains '/about' %} aria-current="page" class="is-active"{% endif %}>ABOUT</a>
+  <a href="{{ site.baseurl }}/contacts"{% if page.url contains '/contacts' %} aria-current="page" class="is-active"{% endif %}>CONTACTS</a>
+  <a class="nav-search{% if page.url contains '/search' %} is-active{% endif %}" href="{{ site.baseurl }}/search"{% if page.url contains '/search' %} aria-current="page"{% endif %} aria-label="Search">
+    <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+    <span class="nav-search-label">SEARCH</span>
+  </a>
+</nav>
 
-<!-- Add overlay div -->
-<div class="nav-overlay"></div>
+<label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>

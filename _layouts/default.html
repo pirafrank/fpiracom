@@ -16,15 +16,11 @@
 
     <div class="wrapper-masthead">
       <div class="container">
-        <header class="masthead clearfix">
-
-          <div id="top">
-            {% unless page.is_home %}
-            <span class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></span>
-            {% endunless %}
-            {% include nav.html %}
-          </div>
-
+        <header class="masthead">
+          {% unless page.is_home %}
+          <span class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></span>
+          {% endunless %}
+          {% include nav.html %}
         </header>
       </div>
     </div>

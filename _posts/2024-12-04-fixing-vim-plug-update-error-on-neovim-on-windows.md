@@ -1,7 +1,7 @@
 ---
 title: "Fixing vim-plug update error on Neovim on Windows"
 subtitle: "About PlugUpdate quitting on error because 'remote process closed or ended abnormally'"
-description: 'Fix the vim-plug :PlugUpdate "An unknown element \"\" was received" error in Neovim on Windows caused by shell=pwsh.exe by temporarily running :set shell& to revert to cmd.exe.'
+description: 'Fix the vim-plug :PlugUpdate "An unknown element" error in Neovim on Windows caused by shell=pwsh.exe by temporarily running :set shell& to revert to cmd.exe.'
 category: [ "How-tos" ]
 tags: [ "terminal setup", "Neovim" ]
 seoimage: "3012/44053-untitled.png"

@@ -102,4 +102,73 @@ namespace :check do
     onError = process_files(feed_files, :process_feed_file)
     exit 1 if onError > 0
   end
+
+  desc "check JSON-LD, canonicals, LLM files, and post front matter"
+  task :seo => :build do
+    require 'yaml'
+    errors = []
+
+    Dir.glob('_posts/*.md').sort.each do |post_file|
+      content = File.read(post_file, encoding: 'UTF-8')
+      if content =~ /\A---\s*\n(.*?)\n---\s*\n/m
+        fm = YAML.safe_load($1, permitted_classes: [Date, Time]) || {}
+        next if fm['draft'] == true
+        if fm['description'].to_s.strip.empty?
+          errors << "#{post_file}: missing description in front matter"
+        end
+      end
+    end
+
+    html_files = Dir.glob('_site/**/*.html')
+    html_files.each do |file|
+      doc = Nokogiri::HTML(File.read(file, encoding: 'UTF-8'))
+
+      ld_scripts = doc.css('script[type="application/ld+json"]')
+      ld_scripts.each do |script|
+        begin
+          parsed = JSON.parse(script.text)
+          unless parsed['@context'] == 'https://schema.org' && parsed['@graph'].is_a?(Array) && !parsed['@graph'].empty?
+            errors << "#{file}: JSON-LD missing https://schema.org @context or non-empty @graph"
+          end
+        rescue JSON::ParserError => e
+          errors << "#{file}: invalid JSON-LD (#{e.message})"
+        end
+      end
+
+      canonical = doc.at_css('link[rel="canonical"]')
+      if canonical && (href = canonical['href'])
+        if href != 'https://fpira.com/' && href.end_with?('/')
+          errors << "#{file}: canonical URL has trailing slash (#{href})"
+        end
+      end
+
+      og_types = doc.css('meta[property="og:type"]')
+      if og_types.size > 1
+        errors << "#{file}: duplicate og:type meta tags (#{og_types.size})"
+      end
+    end
+
+    %w[_site/llms.txt _site/llms-full.txt _site/robots.txt _site/sitemap.xml].each do |req_file|
+      if !File.file?(req_file) || File.zero?(req_file)
+        errors << "Missing or empty required file: #{req_file}"
+      end
+    end
+
+    if File.file?('_site/robots.txt') && !File.read('_site/robots.txt').include?('Sitemap:')
+      errors << "_site/robots.txt: missing Sitemap directive"
+    end
+
+    if File.file?('_site/sitemap.xml') && File.read('_site/sitemap.xml').include?('.md</loc>')
+      errors << "_site/sitemap.xml: unexpectedly contains .md URLs"
+    end
+
+    md_count = Dir.glob('_site/blog/**/*.md').size
+    errors << "Expected generated .md alternates under _site/blog/, found 0" if md_count == 0
+
+    if errors.any?
+      errors.each { |e| puts "ERROR: #{e}" }
+      exit 1
+    end
+    puts "SEO/GEO checks passed (#{html_files.size} HTML files, #{md_count} .md alternates)"
+  end
 end

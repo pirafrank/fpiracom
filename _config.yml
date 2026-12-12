@@ -258,6 +258,7 @@ jekyll-ai-related:
 include:
   - humans.txt
   - llms.txt
+  - llms-full.txt
   - robots.txt
   - assets/vendor/**
   - .well-known/nostr.json

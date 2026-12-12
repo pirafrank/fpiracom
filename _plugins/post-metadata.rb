@@ -17,6 +17,9 @@ module Jekyll
     def generate(site)
       site.posts.docs.each do |post|
 
+        # Preserve raw Markdown before Jekyll renders post.content to HTML
+        post.data['raw_markdown'] = post.content.dup
+
         # Add the post ID to the post data
         creation_date = post.date.strftime('%Y-%m-%d')
         post.data['uid'] = to_safe_name("#{creation_date}-#{post.data['slug']}")

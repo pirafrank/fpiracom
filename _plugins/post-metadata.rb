@@ -18,9 +18,10 @@ module Jekyll
       site.posts.docs.each do |post|
 
         # Preserve raw Markdown before Jekyll renders post.content to HTML
-        # Skipped for `jekyll algolia`: front matter data is indexed as-is and
-        # would push records over the plan's record size limit.
-        post.data['raw_markdown'] = post.content.dup unless ARGV.include?('algolia')
+        # Skipped when ALGOLIA_INDEXING is set: front matter data is indexed as-is
+        # and would push records over the plan's record size limit. (ARGV can't be
+        # used: Jekyll strips the subcommand name before plugins load.)
+        post.data['raw_markdown'] = post.content.dup unless ENV['ALGOLIA_INDEXING'] == 'true'
 
         # Add the post ID to the post data
         creation_date = post.date.strftime('%Y-%m-%d')

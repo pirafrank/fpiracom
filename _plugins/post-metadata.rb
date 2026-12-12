@@ -18,7 +18,9 @@ module Jekyll
       site.posts.docs.each do |post|
 
         # Preserve raw Markdown before Jekyll renders post.content to HTML
-        post.data['raw_markdown'] = post.content.dup
+        # Skipped for `jekyll algolia`: front matter data is indexed as-is and
+        # would push records over the plan's record size limit.
+        post.data['raw_markdown'] = post.content.dup unless ARGV.include?('algolia')
 
         # Add the post ID to the post data
         creation_date = post.date.strftime('%Y-%m-%d')

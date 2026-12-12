@@ -1,10 +1,16 @@
 ---
 title: "Firefox Containers: How to reorder them"
 subtitle: A temporary workaround to rearrange Firefox Containers
-description: A temporary workaround to change the order of Firefox Containers in list
+description: "Reordering Firefox Containers is now built directly into the Firefox Multi-Account Containers menu; this post also keeps the legacy containers.json workaround for older versions."
 category: ["How-tos"]
 tags: ["Firefox", "productivity"]
 seoimage: "3002/screen.png"
+updates:
+  - date: 2026-12-12
+    content: "Reordering containers is now built directly into the **Firefox Multi-Account Containers** menu, so manual `containers.json` editing is no longer needed on current versions."
+faq:
+  - q: "How can I change the order of Firefox Containers?"
+    a: "On current versions, reorder containers directly from the Firefox Multi-Account Containers menu. On older versions, close Firefox, open containers.json in your Firefox profile folder, and reorder the JSON objects."
 ---
 
 ![Idea on Mozilla Connect]({{ site.baseurl }}/static/postimages/3002/screen.png)
@@ -15,7 +21,7 @@ It's been a year since I posted [a feature request](https://connect.mozilla.org/
 
 I'm glad to see that this post has recently gathered some attention, so it is a good time to further spread my request and offer a temporary solution for those interested. At least until it will gain enough kudos to be satisfied.
 
-## A workaround
+## Reordering containers via containers.json
 
 Tarang74's shared a workaround on the forum, and I thank him for sharing.
 

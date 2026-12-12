@@ -1,12 +1,17 @@
 ---
 title: "Automate your own APT, YUM/DNF, and APK repositories using GitHub Actions, Cloudflare R2, and a Worker"
 subtitle: "Packing and publishing compiled software to APT, YUM/DNF, and APK repositories with GitHub Actions"
-description: "How to automatically pack and publish signed assets to APT, YUM/DNF, and APK repositories using GitHub Actions, Cloudflare R2, and a Worker."
+description: "How pirafrank/packages automates building, GPG/RSA signing, and publishing APT (.deb), YUM/DNF (.rpm), and APK (.apk) Linux package repositories using GitHub Actions, Cloudflare R2, and a Cloudflare Worker at pkg.fpira.com."
 category: [ "Tutorials" ]
 tags: [ "CI-CD", "GitHub", "Linux", "Debian", "CentOS", "Cloud" ]
 seoimage: "3020/seo.jpg"
 series: "CLI tools packaging automation"
 part: 3
+faq:
+  - q: "How are APT, YUM/DNF, and APK repositories hosted without a VPS?"
+    a: "Release artifacts and repository indexes (Packages, repodata, APKINDEX) are built in GitHub Actions, uploaded to Cloudflare R2, and served over HTTPS via a Cloudflare Worker at pkg.fpira.com."
+  - q: "What is the difference between pirafrank/packages and pkg.fpira.com?"
+    a: "pirafrank/packages is the GitHub source repository containing the workflows and packaging scripts, while pkg.fpira.com is the public HTTP endpoint consumed by apt, dnf/yum, and apk."
 ---
 
 ![Building APT, YUM/DNF, and APK repositories]({{ site.baseurl }}/static/postimages/3020/linux-package-repositories.svg)

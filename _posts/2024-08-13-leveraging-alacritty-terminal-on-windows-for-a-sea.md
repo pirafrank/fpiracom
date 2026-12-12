@@ -1,13 +1,18 @@
 ---
 title: "Leveraging Alacritty terminal on Windows for a seamless experience in both PowerShell and WSL2"
 subtitle: "A Windows terminal setup to bridge PowerShell and WSL out of Windows Terminal"
-description: "Find out how to quickstart a new terminal experience in both PowerShell and WSL2 by using Alacritty on Windows"
+description: "How to install Alacritty on Windows via Scoop and configure separate shortcuts and YAML/TOML profiles for PowerShell and WSL2."
 category: [ "How-tos" ]
 tags: [ "Windows", "Windows 10", "terminal setup", "Alacritty" ]
 seoimage: "3005/19650-d65cf697-84e1-4a00-8f16-16bcc334044f001.jpg"
 updates:
   - date: "2024-09-26"
     content: "Changed `--working-directory` option for WSL2 setup to open shell in WSL2 home dir."
+faq:
+  - q: "How do I install Alacritty on Windows from the command line?"
+    a: "Use Scoop in PowerShell: scoop install alacritty."
+  - q: "How do I launch Alacritty directly into PowerShell or WSL2?"
+    a: "Create separate Windows shortcuts passing --config-file for each shell profile and --working-directory to set the starting directory."
 ---
 
 {% include image.html
@@ -30,7 +35,7 @@ Coming from a Linux world I prefer installing most of my apps in userspace. `sco
 scoop install alacritty
 ```
 
-## Configuration
+## Configuring Alacritty on Windows
 
 The main configuration file is `alacritty.yml` and allows substantial customization. For a sample configuration check the default one. For a more cross-platform setup with shared settings, refer to my [dotfiles repository](https://github.com/pirafrank/dotfiles/tree/main/terminals/alacritty).
 

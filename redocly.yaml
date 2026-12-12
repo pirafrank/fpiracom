@@ -13,6 +13,16 @@ apis:
           colors:
             primary:
               main: '#333333'
+        schemaExpansionLevel: 2
+        generateCodeSamples:
+          languages:
+            - lang: curl
+            - lang: Python
+            - lang: JavaScript
+            - lang: Node.js
+            - lang: Ruby
+            - lang: Java
+            - lang: Go
 
 extends:
   - recommended
@@ -23,16 +33,3 @@ rules:
   no-path-trailing-slash: error
   operation-summary: error
   security-defined: off  # because the API is public
-
-theme:
-  openapi:
-    schemaExpansionLevel: 2
-    generateCodeSamples:
-      languages:
-        - lang: curl
-        - lang: Python
-        - lang: JavaScript
-        - lang: Node.js
-        - lang: Ruby
-        - lang: Java
-        - lang: Go

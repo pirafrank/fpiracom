@@ -72,7 +72,7 @@ jobs:
     - name: Clone repo
       uses: actions/checkout@v7
       with:
-        fetch-depth: 1
+        fetch-depth: 0
     # Check if current commit has changes in the _posts directory
     - name: Check for _posts changes
       if: github.ref == 'refs/heads/main'

@@ -53,9 +53,13 @@ module Jekyll
           # also, to ease the display of the most recent update in the post,
           # add the most recent update to the front-matter
           post.data['most_recent_update'] = latest_update
+          post.data['last_modified_at'] = latest_update
+          post.data['has_updates'] = true
         else
           # if there are no updates, use the creation date of the post
           post.data['most_recent_edit'] = post.data['date']
+          post.data['last_modified_at'] = post.data['date']
+          post.data['has_updates'] = false
           # and initialize the updates array
           post.data['updates'] = []
         end

@@ -1,95 +1,95 @@
-
     <!-- SEO -->
-    {% if page.url == "/" or page.url == "/about/" %}
-      {% assign seo_homepage_or_about = true %}
+    {% assign clean_url = page.url | replace: 'index.html', '' %}
+    {% assign url_len = clean_url | size %}
+    {% if url_len > 1 %}
+      {% assign last_char = clean_url | slice: -1, 1 %}
+      {% if last_char == '/' %}
+        {% assign new_len = url_len | minus: 1 %}
+        {% assign clean_url = clean_url | slice: 0, new_len %}
+      {% endif %}
+    {% endif %}
+    {% assign canonical_url = clean_url | prepend: site.baseurl | prepend: site.url %}
+
+    {% assign is_article = false %}
+    {% if page.layout == "post" or page.layout == "news-item" or page.collection == "posts" or page.collection == "news" or page.collection == "news_ai" or page.collection == "news_xr" %}
+      {% assign is_article = true %}
     {% endif %}
 
     {% if page.title %}
-      {% assign meta_title = page.title | append: " - " | append: site.name %}
-    {% elsif site.name %}
-      {% assign meta_title = site.name %}
+      {% assign raw_title = page.title | append: " - " | append: site.name %}
+      {% assign short_title = page.title %}
+    {% else %}
+      {% assign raw_title = site.name %}
+      {% assign short_title = site.name %}
     {% endif %}
-
-    {% if meta_title %}
-      {% assign meta_title = meta_title | markdownify | strip_html | strip_newlines | escape_once %}
-    {% endif %}
+    {% assign meta_title = raw_title | markdownify | strip_html | strip_newlines | strip | escape_once %}
+    {% assign clean_short_title = short_title | markdownify | strip_html | strip_newlines | strip %}
 
     {% if page.description %}
       {% assign meta_description = page.description %}
     {% elsif page.type == 'category' %}
-      {% assign meta_description = page.title | prepend: "An archive of posts in the " | append: " category." | %}
+      {% assign meta_description = page.title | prepend: "An archive of posts in the " | append: " category." %}
     {% elsif page.type == 'tag' %}
-      {% assign meta_description = page.title | prepend: "An archive of posts tagged " | append: "." | %}
+      {% assign meta_description = page.title | prepend: "An archive of posts tagged " | append: "." %}
     {% elsif page.type == 'month' %}
-      {% assign meta_description = page.title | prepend: "An archive of posts from " | append: "." | %}
+      {% assign meta_description = page.title | prepend: "An archive of posts from " | append: "." %}
     {% elsif page.excerpt %}
       {% assign meta_description = page.excerpt %}
     {% elsif site.description %}
       {% assign meta_description = site.description %}
     {% endif %}
 
-    {% assign meta_description = meta_description | markdownify | strip_html | strip_newlines | escape_once %}
+    {% assign meta_description = meta_description | markdownify | strip_html | strip_newlines | strip %}
     {% assign meta_description_size = meta_description | size %}
     {% if meta_description_size > 160 %}
-      {% assign meta_description = meta_description | truncate: 157 %}
+      {% assign meta_description = meta_description | truncatewords: 24 %}
+      {% assign meta_description_size = meta_description | size %}
+      {% if meta_description_size > 160 %}
+        {% assign meta_description = meta_description | truncatewords: 18 %}
+      {% endif %}
     {% endif %}
+    {% assign escaped_description = meta_description | escape_once %}
 
-    {% if site.url %}
-      {% assign canonical_url = page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url %}
-    {% endif %}
-
-    {% if seo_homepage_or_about %}
-        {% assign seo_type = "WebSite" %}
-    {% elsif page.date %}
-        {% assign seo_type = "BlogPosting" %}
-    {% else %}
-        {% assign seo_type = "WebPage" %}
-    {% endif %}
-
+    {% assign has_custom_image = false %}
     {% if page.seoimage %}
-        {% if page.layout == "page" %}
-            {% assign meta_image = site.url | append: site.baseurl | append: '/static/pageimages/' | append: page.seoimage %}
-        {% elsif page.layout == "post" %}
-            {% assign meta_image = page.seo_image_url %}
-        {% elsif page.layout == "project" %}
-            {% assign meta_image = site.url | append: site.baseurl | append: '/static/projectimages/' | append: page.seoimage %}
-        {% endif %}
-    {% else %}
+      {% assign has_custom_image = true %}
+      {% if page.layout == "page" %}
+        {% assign meta_image = site.url | append: site.baseurl | append: '/static/pageimages/' | append: page.seoimage %}
+      {% elsif page.layout == "post" %}
+        {% assign meta_image = page.seo_image_url %}
+      {% elsif page.layout == "project" %}
+        {% assign meta_image = site.url | append: site.baseurl | append: '/static/projectimages/' | append: page.seoimage %}
+      {% else %}
         {% assign meta_image = site.url | append: site.baseurl | append: '/assets/images/og_image.png' %}
-    {% endif %}
-
-    {% if site.meta_logo %}
-        {% assign meta_logo = site.meta_logo %}
+        {% assign has_custom_image = false %}
+      {% endif %}
     {% else %}
-        {% assign meta_logo = site.url | append: site.baseurl | append: '/assets/icons/fp/blue/icon-242x242.png' %}
+      {% assign meta_image = site.url | append: site.baseurl | append: '/assets/images/og_image.png' %}
     {% endif %}
 
-    {% if site.seo_links %}
-        {% assign meta_links = site.seo_links %}
+    {% assign meta_image_alt = page.seoimage_alt | default: clean_short_title | default: site.name | escape_once %}
+    {% assign author_name = page.author | default: site.author.name %}
+    {% assign site_lang = page.lang | default: site.lang | default: "en" %}
+
+    {% if page.robots == "noindex" or page.sitemap == false or page.type == "month" %}
+    <meta name="robots" content="noindex, follow" />
     {% endif %}
 
-    {% if meta_description %}
-    <meta name="description" content="{{ meta_description }}" />
+    {% if escaped_description != "" %}
+    <meta name="description" content="{{ escaped_description }}" />
     {% endif %}
 
     <link rel="canonical" href="{{ canonical_url }}">
 
-    {% if page.author %}
-    <meta name="author" content="{{ page.author }}" />
-    {% elsif site.author.name %}
-    <meta name="author" content="{{ site.author.name }}" />
+    {% if author_name %}
+    <meta name="author" content="{{ author_name | escape_once }}" />
     {% endif %}
 
     <!-- Sharing meta -->
-    {% if page.title %}
     <meta property="og:title" content="{{ meta_title }}" />
     <meta name="twitter:title" content="{{ meta_title }}" />
-    {% elsif site.name %}
-    <meta property="og:title" content="{{ meta_title }}" />
-    <meta name="twitter:title" content="{{ meta_title }}" />
-    {% endif %}
-    <meta property="og:description" content="{{ meta_description }}" />
-    <meta name="twitter:description" content="{{ meta_description }}" />
+    <meta property="og:description" content="{{ escaped_description }}" />
+    <meta name="twitter:description" content="{{ escaped_description }}" />
     <meta property="og:url" content="{{ canonical_url }}" />
     <meta name="twitter:url" content="{{ canonical_url }}" />
     <meta property="og:site_name" content="{{ site.name }}" />
@@ -97,25 +97,40 @@
     <meta name="twitter:site" content="@{{ site.data.social.twitter.user }}" />
     {% endif %}
     <meta property="og:locale" content="{{ site.locale }}">
+    {% if is_article %}
     <meta property="og:type" content="article" />
-    <meta name="twitter:card" content="summary" />
-    {% if page.date %}
-    <meta property="og:type" content="article" />
-    <meta property="article:author" content="{{ site.author.name }}" />
+    <meta property="article:author" content="{{ author_name | escape_once }}" />
     {% if site.data.social.twitter.user %}
     <meta name="twitter:creator" content="@{{ site.data.social.twitter.user }}" />
     {% endif %}
+    {% if page.date %}
     <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}" />
+    {% endif %}
+    {% if page.has_updates and page.last_modified_at %}
+    <meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}" />
+    {% endif %}
+    {% if page.categories and page.categories.size > 0 %}
+    <meta property="article:section" content="{{ page.categories[0] | escape_once }}" />
+    {% endif %}
+    {% if page.tags and page.tags.size > 0 %}
+      {% for tag in page.tags %}
+    <meta property="article:tag" content="{{ tag | escape_once }}" />
+      {% endfor %}
+    {% endif %}
+    {% else %}
+    <meta property="og:type" content="website" />
+    {% endif %}
+
+    {% if has_custom_image %}
+    <meta name="twitter:card" content="summary_large_image" />
+    {% else %}
+    <meta name="twitter:card" content="summary" />
     {% endif %}
     {% if meta_image %}
     <meta property="og:image" content="{{ meta_image }}" />
+    <meta property="og:image:alt" content="{{ meta_image_alt }}" />
     <meta name="twitter:image" content="{{ meta_image }}" />
-    {% endif %}
-    {% if page.image.height %}
-    <meta property="og:image:height" content="{{ page.image.height }}" />
-    {% endif %}
-    {% if page.image.width %}
-    <meta property="og:image:width" content="{{ page.image.width }}" />
+    <meta name="twitter:image:alt" content="{{ meta_image_alt }}" />
     {% endif %}
 
     {% if paginator.previous_page %}
@@ -125,34 +140,163 @@
       <link rel="next" href="{{ paginator.next_page_path | prepend: site.baseurl | prepend: site.url }}">
     {% endif %}
 
+    {% assign same_as_links = "" | split: "" %}
+    {% if site.seo_links %}
+      {% for link in site.seo_links %}
+        {% assign same_as_links = same_as_links | push: link %}
+      {% endfor %}
+    {% endif %}
+    {% assign social_keys = "github,linkedin,mastodon,bluesky,threads,twitter,keyoxide,substack" | split: "," %}
+    {% for sk in social_keys %}
+      {% assign surl = site.data.social[sk].url %}
+      {% if surl and surl != "" %}
+        {% unless same_as_links contains surl %}
+          {% assign same_as_links = same_as_links | push: surl %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+
     <!-- JSON-LD metadata -->
     <script type="application/ld+json">
       {
-        "@context": "http://schema.org",
-    {% if seo_type %}
-        "@type": {{ seo_type | jsonify }},
-    {% endif %}
-    {% if site.name %}
-        "name": {{ site.name | jsonify }},
-    {% endif %}
-    {% if meta_title %}
-        "headline": {{ meta_title | jsonify }},
-    {% endif %}
-    {% if meta_image %}
-        "image": {{ meta_image | jsonify }},
-    {% endif %}
-    {% if page.date %}
-        "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-    {% endif %}
-    {% if meta_description %}
-        "description": {{ meta_description | jsonify }},
-    {% endif %}
-    {% if meta_logo %}
-        "logo": {{ meta_logo | jsonify }},
-    {% endif %}
-    {% if meta_links %}
-        "sameAs": {{ meta_links | jsonify }},
-    {% endif %}
-        "url": {{ canonical_url | jsonify }}
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": {{ site.url | append: "/#website" | jsonify }},
+            "url": {{ site.url | jsonify }},
+            "name": {{ site.name | jsonify }},
+            "description": {{ site.description | jsonify }},
+            "inLanguage": {{ site_lang | jsonify }},
+            "publisher": { "@id": {{ site.url | append: "/#person" | jsonify }} }
+          },
+          {
+            "@type": "Person",
+            "@id": {{ site.url | append: "/#person" | jsonify }},
+            "name": {{ site.author.name | jsonify }},
+            "url": {{ site.url | append: "/about" | jsonify }},
+            "image": {{ site.url | append: site.baseurl | append: site.author.avatar | jsonify }},
+            "jobTitle": "Software Engineer & Technical Lead",
+            "knowsAbout": ["Rust", "AI Engineering", "LLM Systems", "Cloud-Native Architecture", "DevOps", "XR Simulation"],
+            "sameAs": {{ same_as_links | jsonify }}
+          },
+          {% if is_article %}
+          {
+            "@type": {% if page.collection == "news" or page.collection == "news_ai" or page.collection == "news_xr" %}"NewsArticle"{% else %}"BlogPosting"{% endif %},
+            "@id": {{ canonical_url | append: "#article" | jsonify }},
+            "isPartOf": { "@id": {{ site.url | append: "/#website" | jsonify }} },
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": {{ canonical_url | jsonify }}
+            },
+            "url": {{ canonical_url | jsonify }},
+            "headline": {{ clean_short_title | jsonify }},
+            {% if page.subtitle %}
+            "alternativeHeadline": {{ page.subtitle | jsonify }},
+            {% endif %}
+            "description": {{ meta_description | jsonify }},
+            "image": {{ meta_image | jsonify }},
+            {% if page.date %}
+            "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+            {% endif %}
+            {% if page.has_updates and page.last_modified_at %}
+            "dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},
+            {% endif %}
+            {% if page.author and page.author != site.author.name %}
+            "author": { "@type": "Person", "name": {{ page.author | jsonify }} },
+            {% else %}
+            "author": { "@id": {{ site.url | append: "/#person" | jsonify }} },
+            {% endif %}
+            "publisher": { "@id": {{ site.url | append: "/#person" | jsonify }} },
+            {% if page.tags and page.tags.size > 0 %}
+            "keywords": {{ page.tags | join: ", " | jsonify }},
+            {% endif %}
+            {% if page.categories and page.categories.size > 0 %}
+            "articleSection": {{ page.categories[0] | jsonify }},
+            {% endif %}
+            "wordCount": {{ page.content | strip_html | number_of_words }},
+            "inLanguage": {{ site_lang | jsonify }}
+          }
+          {% elsif clean_url == "/about" %}
+          {
+            "@type": "ProfilePage",
+            "@id": {{ canonical_url | jsonify }},
+            "url": {{ canonical_url | jsonify }},
+            "name": {{ clean_short_title | jsonify }},
+            "description": {{ meta_description | jsonify }},
+            "isPartOf": { "@id": {{ site.url | append: "/#website" | jsonify }} },
+            "mainEntity": { "@id": {{ site.url | append: "/#person" | jsonify }} },
+            "inLanguage": {{ site_lang | jsonify }}
+          }
+          {% elsif page.type == "category" or page.type == "tag" or page.type == "month" %}
+          {
+            "@type": "CollectionPage",
+            "@id": {{ canonical_url | jsonify }},
+            "url": {{ canonical_url | jsonify }},
+            "name": {{ clean_short_title | jsonify }},
+            "description": {{ meta_description | jsonify }},
+            "isPartOf": { "@id": {{ site.url | append: "/#website" | jsonify }} },
+            "inLanguage": {{ site_lang | jsonify }}
+          }
+          {% else %}
+          {
+            "@type": "WebPage",
+            "@id": {{ canonical_url | jsonify }},
+            "url": {{ canonical_url | jsonify }},
+            "name": {{ clean_short_title | jsonify }},
+            "description": {{ meta_description | jsonify }},
+            "isPartOf": { "@id": {{ site.url | append: "/#website" | jsonify }} },
+            "inLanguage": {{ site_lang | jsonify }}
+          }
+          {% endif %}
+          {% if clean_url != "/" %}
+          ,{
+            "@type": "BreadcrumbList",
+            "@id": {{ canonical_url | append: "#breadcrumb" | jsonify }},
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": {{ site.url | jsonify }}
+              },
+              {% if is_article %}
+              {% if page.collection == "news" %}
+                {% assign section_name = "News" %}
+                {% assign section_slug = "news" %}
+              {% elsif page.collection == "news_ai" %}
+                {% assign section_name = "AI" %}
+                {% assign section_slug = "ai" %}
+              {% elsif page.collection == "news_xr" %}
+                {% assign section_name = "XR" %}
+                {% assign section_slug = "xr" %}
+              {% else %}
+                {% assign section_name = "Blog" %}
+                {% assign section_slug = "blog" %}
+              {% endif %}
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": {{ section_name | jsonify }},
+                "item": {{ site.url | append: "/" | append: section_slug | jsonify }}
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": {{ clean_short_title | jsonify }},
+                "item": {{ canonical_url | jsonify }}
+              }
+              {% else %}
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": {{ clean_short_title | jsonify }},
+                "item": {{ canonical_url | jsonify }}
+              }
+              {% endif %}
+            ]
+          }
+          {% endif %}
+        ]
       }
     </script>

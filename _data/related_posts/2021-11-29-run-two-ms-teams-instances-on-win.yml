@@ -1,10 +1,16 @@
 ---
+- title: Switching to Notion
+  uid: 2020-06-10-switching-to-notion
+  most_recent_edit: '2020-06-09T22:00:00+00:00'
+  url: "/blog/2020/06/switching-to-notion/"
+  date: '2020-06-10 00:00:00 +0200'
+  similarity: 0.554
 - title: Make Windows Start Menu search faster
   uid: 2024-11-21-make-windows-start-menu-search-faster
   most_recent_edit: '2024-11-20T23:00:00+00:00'
   url: "/blog/2024/11/make-windows-start-menu-search-faster/"
   date: '2024-11-21 00:00:00 +0100'
-  similarity: 0.557
+  similarity: 0.553
 - title: Leveraging Alacritty terminal on Windows for a seamless experience in both
     PowerShell and WSL2
   uid: 2024-08-13-leveraging-alacritty-terminal-on-windows-for-a-sea
@@ -12,9 +18,3 @@
   url: "/blog/2024/08/leveraging-alacritty-terminal-on-windows-for-a-sea/"
   date: '2024-08-13 00:00:00 +0200'
   similarity: 0.541
-- title: Switching to Notion
-  uid: 2020-06-10-switching-to-notion
-  most_recent_edit: '2020-06-09T22:00:00+00:00'
-  url: "/blog/2020/06/switching-to-notion/"
-  date: '2020-06-10 00:00:00 +0200'
-  similarity: 0.538

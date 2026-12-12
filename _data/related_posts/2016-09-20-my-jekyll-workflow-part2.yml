@@ -10,10 +10,10 @@
   most_recent_edit: '2016-09-28T22:00:00+00:00'
   url: "/blog/2016/09/my-jekyll-workflow-part3/"
   date: '2016-09-29 00:00:00 +0200'
-  similarity: 0.798
-- title: How to compress images in bulk on iOS/iPadOS
-  uid: 2021-10-24-how-to-compress-images-on-ios-ipados
-  most_recent_edit: '2021-10-23T22:00:00+00:00'
-  url: "/blog/2021/10/how-to-compress-images-on-ios-ipados/"
-  date: '2021-10-24 00:00:00 +0200'
-  similarity: 0.605
+  similarity: 0.797
+- title: Automating Homebrew Formula updates from GitHub Releases
+  uid: 2026-08-01-automating-homebrew-tap-from-github-releases
+  most_recent_edit: '2026-07-31T22:00:00+00:00'
+  url: "/blog/2026/08/automating-homebrew-tap-from-github-releases/"
+  date: '2026-08-01 00:00:00 +0200'
+  similarity: 0.621

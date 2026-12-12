@@ -4,4 +4,17 @@
   most_recent_edit: '2025-01-19T23:00:00+00:00'
   url: "/blog/2025/01/cross-compilation-in-rust/"
   date: '2025-01-20 00:00:00 +0100'
-  similarity: 0.617
+  similarity: 0.613
+- title: Automating AUR Packages with AURA and GitHub Actions
+  uid: 2026-08-08-automating-aur-packages-with-aura
+  most_recent_edit: '2026-08-07T22:00:00+00:00'
+  url: "/blog/2026/08/automating-aur-packages-with-aura/"
+  date: '2026-08-08 00:00:00 +0200'
+  similarity: 0.556
+- title: Automate your own APT, YUM/DNF, and APK repositories using GitHub Actions,
+    Cloudflare R2, and a Worker
+  uid: 2026-08-19-building-linux-package-repositories
+  most_recent_edit: '2026-08-18T22:00:00+00:00'
+  url: "/blog/2026/08/building-linux-package-repositories/"
+  date: '2026-08-19 00:00:00 +0200'
+  similarity: 0.552

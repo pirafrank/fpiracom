@@ -1,0 +1,20 @@
+---
+- title: Automating Homebrew Formula updates from GitHub Releases
+  uid: 2026-08-01-automating-homebrew-tap-from-github-releases
+  most_recent_edit: '2026-07-31T22:00:00+00:00'
+  url: "/blog/2026/08/automating-homebrew-tap-from-github-releases/"
+  date: '2026-08-01 00:00:00 +0200'
+  similarity: 0.833
+- title: Automate your own APT, YUM/DNF, and APK repositories using GitHub Actions,
+    Cloudflare R2, and a Worker
+  uid: 2026-08-19-building-linux-package-repositories
+  most_recent_edit: '2026-08-18T22:00:00+00:00'
+  url: "/blog/2026/08/building-linux-package-repositories/"
+  date: '2026-08-19 00:00:00 +0200'
+  similarity: 0.817
+- title: 'My Jekyll workflow: Part 2'
+  uid: 2016-09-20-my-jekyll-workflow-part2
+  most_recent_edit: '2016-09-19T22:00:00+00:00'
+  url: "/blog/2016/09/my-jekyll-workflow-part2/"
+  date: '2016-09-20 00:00:00 +0200'
+  similarity: 0.572

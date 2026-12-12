@@ -5,15 +5,16 @@
   url: "/blog/2020/01/microsoft-cve-2020-0601/"
   date: '2020-01-14 00:00:00 +0100'
   similarity: 0.614
+- title: 'Post-Quantum Cryptography just became a today problem: A practical guide
+    for engineers'
+  uid: 2026-12-09-post-quantum-cryptography-just-became-today-problem-3030
+  most_recent_edit: '2026-12-08T23:00:00+00:00'
+  url: "/blog/2026/12/post-quantum-cryptography-just-became-today-problem-3030/"
+  date: '2026-12-09 00:00:00 +0100'
+  similarity: 0.596
 - title: About CVE-2021-44228 aka 'Log4Shell'
   uid: 2021-12-15-log4shell
   most_recent_edit: '2021-12-16T23:00:00+00:00'
   url: "/blog/2021/12/log4shell/"
   date: '2021-12-15 00:00:00 +0100'
   similarity: 0.554
-- title: macOS security list
-  uid: 2016-11-27-macos-security-list
-  most_recent_edit: '2016-11-26T23:00:00+00:00'
-  url: "/blog/2016/11/macos-security-list/"
-  date: '2016-11-27 00:00:00 +0100'
-  similarity: 0.541

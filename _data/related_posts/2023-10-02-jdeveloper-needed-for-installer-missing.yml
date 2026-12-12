@@ -11,9 +11,9 @@
   url: "/blog/2017/03/jdeveloper-error-401/"
   date: '2017-03-30 00:00:00 +0200'
   similarity: 0.645
-- title: Installing different versions of JDeveloper side by side
-  uid: 2017-04-04-multiple-jdeveloper-installations
-  most_recent_edit: '2017-04-03T22:00:00+00:00'
-  url: "/blog/2017/04/multiple-jdeveloper-installations/"
-  date: '2017-04-04 00:00:00 +0200'
-  similarity: 0.557
+- title: Fixing 'Service directory is not valid' in JDeveloper 12.2
+  uid: 2017-04-24-jdeveloper-service-dir-is-not-valid
+  most_recent_edit: '2017-04-23T22:00:00+00:00'
+  url: "/blog/2017/04/jdeveloper-service-dir-is-not-valid/"
+  date: '2017-04-24 00:00:00 +0200'
+  similarity: 0.575

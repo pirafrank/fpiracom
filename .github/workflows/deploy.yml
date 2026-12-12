@@ -112,6 +112,8 @@ jobs:
     concurrency: ${{ needs.checks.outputs.ENV_NAME }}
     needs: [checks, related]
     if: "!failure() && !cancelled() && contains(needs.checks.outputs.ANY_TODAY_POST, 'true')"
+    env:
+      HAS_NOTIFICATION_WEBHOOK: ${{ secrets.NOTIFICATION_WEBHOOK_URI != '' }}
     steps:
     - name: Clone repo
       uses: actions/checkout@v7
@@ -207,7 +209,7 @@ jobs:
     # This must stay at the bottom of the job.
     - name: Send Build Push Notification
       uses: fjogeleit/http-request-action@v2
-      if: always() && secrets.NOTIFICATION_WEBHOOK_URI != ''
+      if: always() && env.HAS_NOTIFICATION_WEBHOOK == 'true'
       with:
         url: ${{ secrets.NOTIFICATION_WEBHOOK_URI }}
         method: 'POST'

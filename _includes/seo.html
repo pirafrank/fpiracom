@@ -71,7 +71,7 @@
     {% assign author_name = page.author | default: site.author.name %}
     {% assign site_lang = page.lang | default: site.lang | default: "en" %}
 
-    {% if page.robots == "noindex" or page.sitemap == false or page.type == "month" %}
+    {% if page.robots == "noindex" or page.sitemap == false or page.type == "month" or page.type == "tag" %}
     <meta name="robots" content="noindex, follow" />
     {% endif %}
 

@@ -161,6 +161,39 @@ defaults:
       path: "pages/admin/**/*"
     values:
       sitemap: false
+      robots: "noindex"
+  -
+    scope:
+      path: "assets/files/**"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "api/**"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "jsonp/**"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "google22694754120b0882.html"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "pages/pages/search_algolia.html"
+    values:
+      sitemap: false
+      robots: "noindex"
+  -
+    scope:
+      path: "pages/pages/no-javascript.md"
+    values:
+      sitemap: false
+      robots: "noindex"
 
 # jekyll-archives settings
 jekyll-archives:

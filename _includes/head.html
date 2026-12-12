@@ -79,10 +79,15 @@
     <!-- Main CSS -->
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
 
-    <!-- Font-Awesome -->
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css">
+    <!-- Font-Awesome (non-render-blocking) -->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css" media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
+      <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css">
+      <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css">
+    </noscript>
 
     <!-- Page-specific CSS -->
     {% if layout.custom_css %}
@@ -121,7 +126,7 @@
     {% endif %}
 
     <!-- SW registration -->
-    <script src="{{ site.baseurl }}/service-worker-register.js" ></script>
+    <script src="{{ site.baseurl }}/service-worker-register.js" defer></script>
 
     <!-- KaTeX Math Rendering -->
     {% if page.katex or page.math or layout.katex or layout.math or site.katex %}

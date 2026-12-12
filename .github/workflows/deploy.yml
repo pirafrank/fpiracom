@@ -64,6 +64,7 @@ jobs:
   related:
     name: Regenerate related posts
     runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main'
     environment: Production
     # this job is allowed to fail, so that the build and deploy job can still run.
     # job may fail if OPENAI credits are exhausted.
@@ -110,7 +111,7 @@ jobs:
       url: ${{ steps.deploy_to_vercel.outputs.preview-url }}
     concurrency: ${{ needs.checks.outputs.ENV_NAME }}
     needs: [checks, related]
-    if: contains(needs.checks.outputs.ANY_TODAY_POST, 'true')
+    if: "!failure() && !cancelled() && contains(needs.checks.outputs.ANY_TODAY_POST, 'true')"
     steps:
     - name: Clone repo
       uses: actions/checkout@v7
@@ -147,6 +148,7 @@ jobs:
       uses: amondnet/vercel-action@v42.3.0
       with:
         # analytics env vars are set on Vercel bc build happens there!
+        vercel-version: '69.1.0'
         vercel-token: ${{ secrets.VERCEL_TOKEN }}
         github-token: ${{ secrets.GITHUB_TOKEN }}
         vercel-args:  ${{ needs.checks.outputs.VERCEL_ARGS }}
@@ -205,7 +207,7 @@ jobs:
     # This must stay at the bottom of the job.
     - name: Send Build Push Notification
       uses: fjogeleit/http-request-action@v2
-      if: always()
+      if: always() && secrets.NOTIFICATION_WEBHOOK_URI != ''
       with:
         url: ${{ secrets.NOTIFICATION_WEBHOOK_URI }}
         method: 'POST'

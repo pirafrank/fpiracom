@@ -15,7 +15,7 @@ def check_urls(content, disable_external_url_check = false)
     :ignore_empty_mailto => true,  # because of sharing-buttons.html
     :ignore_files => [
       # skip very old blog posts
-      %r{^_site\/blog\/201\d{1}\/.*\/index.html$},
+      %r{^_site\/blog\/201\d{1}\/.*\.html$},
       # version may point to something not yet pushed, failing the check
       "_site/version/index.html",
       "_site/api/docs/openapi/index.html",

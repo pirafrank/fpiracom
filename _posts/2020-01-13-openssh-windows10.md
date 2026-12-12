@@ -1,20 +1,25 @@
 ---
 title: OpenSSH on Windows 10
 subtitle: Install and configure OpenSSH server and client on Windows 10
-description: Install and configure OpenSSH server and client on Windows 10
+description: "Cleanly install and configure Win32-OpenSSH server and client on Windows 10, open TCP port 22 in Windows Firewall, verify PATH and the sshd service, and handle usernames with spaces."
 category: ["How-tos"]
 tags: ["Sys Admin", "Windows 10", "Windows"]
+faq:
+  - q: "How do I open port 22 for OpenSSH Server on Windows 10?"
+    a: "Run: netsh advfirewall firewall add rule name=sshd dir=in action=allow protocol=TCP localport=22"
+  - q: "How do I SSH into Windows 10 when my username contains a space?"
+    a: "Wrap the profile directory username in single quotes, for example: ssh 'John Doe'@10.181.22.40."
 ---
 
 Well, you want to install OpenSSH server in Windows 10.
 
-## Before we start
+## Skipping the old beta guide
 
 If you found [this tutorial from Microsoft](https://devblogs.microsoft.com/powershell/using-the-openssh-beta-in-windows-10-fall-creators-update-and-windows-server-1709/), consider it is broken in multiple ways. So don't follow it.
 
 You can find updated steps below. I've tested them on Windows 10 (1903).
 
-## Let's start!
+## Installing Win32-OpenSSH
 
 First delete everything:
 
@@ -41,7 +46,7 @@ You better follow also [optional steps](https://github.com/PowerShell/Win32-Open
 
 Ok, done.
 
-## Test it
+## Verifying the sshd service
 
 Just try to ssh to the freshly setup openssh server. By default port is 22 and all users are enabled to connect.
 
@@ -53,7 +58,7 @@ To check it:
 
 From here you can also check if the `sshd` service is set to start at boot./
 
-## One final tip
+## Usernames with spaces
 
 If your username has a space inside, put it between single quotes when connecting from your client machines. What's written in Windows login screen aside, username is the one the home dir is named after (e.g. C:\Users\John Doe).
 

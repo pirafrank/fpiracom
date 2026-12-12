@@ -1,0 +1,41 @@
+---
+layout: null
+permalink: /llms-full.txt
+---
+# {{ site.name }} — Full Text (Featured Evergreen Posts)
+
+> {{ site.description }}
+
+This file contains the full Markdown text of the 14 highest-traffic/evergreen posts on {{ site.domain }}.
+For the complete index of all posts, news items, and per-post `.md` alternates, see [llms.txt]({{ site.url }}{{ site.baseurl }}/llms.txt).
+
+{% assign featured_paths = "/blog/2026/07/wsl2-fix|/blog/2024/08/oh-my-terminals-are-dropping-from-above|/blog/2024/08/leveraging-alacritty-terminal-on-windows-for-a-sea|/blog/2020/06/zerotier-generate-new-id|/blog/2026/08/automating-aur-packages-with-aura|/blog/2025/02/upgrading-ubuntu-2004-focal-in-wsl2-to-ubuntu-2204|/blog/2024/11/docker-desktops-compose-plugin-bug-a-quick-fix-for|/blog/2020/01/openssh-windows10|/blog/2026/12/post-quantum-cryptography-just-became-today-problem-3030|/blog/2023/09/firefox-container-reordering|/blog/2024/11/make-windows-start-menu-search-faster|/blog/2026/08/building-linux-package-repositories|/blog/2024/12/fixing-vim-plug-update-error-on-neovim-on-windows|/blog/2023/10/windows-docker-desktop-failed-start" | split: "|" %}
+{% for fpath in featured_paths %}
+{% assign post = site.posts | where: "url", fpath | first %}
+{% if post %}
+---
+
+## {{ post.title }}
+
+- URL: {{ site.url }}{{ site.baseurl }}{{ post.url }}
+- Markdown: {{ site.url }}{{ site.baseurl }}{{ post.url }}.md
+- Published: {{ post.date | date: "%Y-%m-%d" }}{% if post.has_updates and post.last_modified_at %}
+- Updated: {{ post.last_modified_at | date: "%Y-%m-%d" }}{% endif %}{% if post.categories.size > 0 %}
+- Categories: {{ post.categories | join: ", " }}{% endif %}{% if post.tags.size > 0 %}
+- Tags: {{ post.tags | join: ", " }}{% endif %}{% assign p_desc = post.description | strip_newlines | strip %}{% if p_desc != "" %}
+- Description: {{ p_desc }}{% endif %}
+
+{% if post.updates.size > 0 %}### Updates
+{% for u in post.updates %}
+- **{{ u.date | date: "%Y-%m-%d" }}:** {{ u.content | strip }}{% endfor %}
+
+{% endif %}{{ post.raw_markdown | default: post.content | strip }}
+{% if post.faq.size > 0 %}
+### FAQ
+{% for item in post.faq %}
+#### {{ item.q | default: item.question }}
+
+{{ item.a | default: item.answer }}
+{% endfor %}{% endif %}
+{% endif %}
+{% endfor %}

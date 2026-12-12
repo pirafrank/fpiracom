@@ -1,10 +1,15 @@
 ---
 title: "Oh my! Terminals dropping from above"
 subtitle: "A look at quake-mode in terminal applications"
-description: "A look at quake-mode and terminal applications supporting it"
+description: "Overview of quake-mode drop-down terminals, their workflow benefits, and terminal emulators supporting quake-mode across Linux (Guake, Yakuake, Tilda), macOS, and Windows."
 category: [ "Posts" ]
 tags: [ "terminal setup", "Linux", "Windows", "Tools" ]
 seoimage: "3006/32659-quake-mode.jpg"
+faq:
+  - q: "What is a quake-mode terminal?"
+    a: "A quake-mode terminal is a terminal emulator that toggles open and closed with a global hotkey and slides down from the top of the screen, inspired by the Quake console."
+  - q: "Which terminal emulators support quake-mode on Linux, macOS, and Windows?"
+    a: "Dedicated Linux drop-down terminals include Guake, Yakuake, and Tilda, while cross-platform terminals like Windows Terminal, WezTerm, iTerm2, and Hyper also support quake-mode or hotkey drop-down windows."
 ---
 
 {% include image.html
@@ -18,14 +23,14 @@ As a developer, your terminal is an essential tool and often the first piece of 
 
 Inspired by the famous classic FPS game Quake, where pressing the tilde key dropped down a console from the top of the screen, _quake-mode_ refers to a terminal window that can be toggled on and off quickly (usually by a hotkey) and drops down from the top of the screen (or slides from any other side). This allows for an instant access to the terminal without disrupting your current workflow. So your command line always within reach, just a key press away.
 
-## A couple of benefits
+## Benefits of a quake-mode terminal
 
 1. **Quick access**: No need to switch windows or open a new application. Your terminal is always ready.
 2. **Distraction-free**: The drop-down design means you can use the terminal without cluttering your workspace with multiple windows, especially if you’re not using a tiling window manager.
 3. **Efficient multitasking**: Quickly run commands, check logs, or execute scripts while keeping your main focus intact.
 4. **Customizable**: Most quake mode terminals are highly customizable, allowing you to set up hotkeys, themes, and other preferences to match your workflow.
 
-## Terminals supporting it
+## Terminals that support quake-mode
 
 While there are many terminal applications out there, not all support quake-mode, and some are even quake-mode only.
 

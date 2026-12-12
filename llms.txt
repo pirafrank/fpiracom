@@ -6,32 +6,61 @@ permalink: /llms.txt
 
 > {{ site.description }}
 
-This is the plain-text LLM feed for {{ site.title }}. It lists blog posts, categories, and tags for automated processing.
+Francesco Pira is a software engineer and technical lead from Catania, Italy, working across cloud-native systems, applied AI/LLM engineering, Rust developer tooling, DevOps, and XR simulation.
 
-## Blog Posts
-{% for post in site.posts %}
-- ({{ post.date | date: "%Y-%m-%d" }}) [{{ post.title }}]({{ post.url | prepend: site.baseurl | prepend: site.url }}): {{ post.description | strip_newlines }}
+- Full-text bundle (top 14 evergreen/high-traffic posts): [llms-full.txt]({{ site.url }}{{ site.baseurl }}/llms-full.txt)
+- Per-post Markdown alternates: append `.md` to any blog post URL (e.g. `{{ site.url }}{{ site.baseurl }}/blog/2026/07/wsl2-fix.md`).
+
+## Key Pages
+
+- [About]({{ site.url }}{{ site.baseurl }}/about): Bio, engineering experience, skills, and background.
+- [Projects]({{ site.url }}{{ site.baseurl }}/projects): Open-source tools and software projects.
+- [Talks]({{ site.url }}{{ site.baseurl }}/talks): Conference talks and presentations.
+- [Contacts]({{ site.url }}{{ site.baseurl }}/contacts): Verified identity proofs and contact channels.
+
+## Start Here (Featured & Evergreen Posts)
+{% assign featured_paths = "/blog/2026/07/wsl2-fix|/blog/2024/08/oh-my-terminals-are-dropping-from-above|/blog/2024/08/leveraging-alacritty-terminal-on-windows-for-a-sea|/blog/2020/06/zerotier-generate-new-id|/blog/2026/08/automating-aur-packages-with-aura|/blog/2025/02/upgrading-ubuntu-2004-focal-in-wsl2-to-ubuntu-2204|/blog/2024/11/docker-desktops-compose-plugin-bug-a-quick-fix-for|/blog/2020/01/openssh-windows10|/blog/2026/12/post-quantum-cryptography-just-became-today-problem-3030|/blog/2023/09/firefox-container-reordering|/blog/2024/11/make-windows-start-menu-search-faster|/blog/2026/08/building-linux-package-repositories|/blog/2024/12/fixing-vim-plug-update-error-on-neovim-on-windows|/blog/2023/10/windows-docker-desktop-failed-start" | split: "|" %}
+{% for fpath in featured_paths %}{% assign matched = site.posts | where: "url", fpath | first %}{% if matched %}{% assign p_desc = matched.description | strip_newlines | strip %}
+- ({{ matched.date | date: "%Y-%m-%d" }}{% if matched.has_updates and matched.last_modified_at %}, updated {{ matched.last_modified_at | date: "%Y-%m-%d" }}{% endif %}) [{{ matched.title }}]({{ site.url }}{{ site.baseurl }}{{ matched.url }}) ([md]({{ site.url }}{{ site.baseurl }}{{ matched.url }}.md)){% if p_desc != "" %}: {{ p_desc }}{% endif %}{% endif %}{% endfor %}
+
+## Blog Posts by Category
+{% assign sorted_categories = site.categories | sort %}{% for category in sorted_categories %}
+### {{ category[0] }}
+{% for post in category[1] %}{% assign p_desc = post.description | strip_newlines | strip %}
+- ({{ post.date | date: "%Y-%m-%d" }}{% if post.has_updates and post.last_modified_at %}, updated {{ post.last_modified_at | date: "%Y-%m-%d" }}{% endif %}) [{{ post.title }}]({{ site.url }}{{ site.baseurl }}{{ post.url }}) ([md]({{ site.url }}{{ site.baseurl }}{{ post.url }}.md)){% if p_desc != "" %}: {{ p_desc }}{% endif %}{% endfor %}
 {% endfor %}
 
-## Categories
-{% assign sorted_categories = site.categories | sort %}{% for category in sorted_categories %}
-- {{ category[0] }}{% endfor %}
-
-## Tags
-{% assign sorted_tags_by_name = site.tags | sort_tags_by_name %}{% for tag in sorted_tags_by_name %}
-- {{ tag[0] }}{% endfor %}
+## News & Updates
+{% if site.news and site.news.size > 0 %}
+### General News
+{% assign sorted_news = site.news | sort: "date" | reverse %}{% for item in sorted_news limit: 20 %}
+- ({{ item.date | date: "%Y-%m-%d" }}) [{{ item.title }}]({{ site.url }}{{ site.baseurl }}{{ item.url }}){% endfor %}
+{% endif %}
+{% if site.news_ai and site.news_ai.size > 0 %}
+### AI News
+{% assign sorted_ai = site.news_ai | sort: "date" | reverse %}{% for item in sorted_ai limit: 20 %}
+- ({{ item.date | date: "%Y-%m-%d" }}) [{{ item.title }}]({{ site.url }}{{ site.baseurl }}{{ item.url }}){% endfor %}
+{% endif %}
+{% if site.news_xr and site.news_xr.size > 0 %}
+### XR News
+{% assign sorted_xr = site.news_xr | sort: "date" | reverse %}{% for item in sorted_xr limit: 20 %}
+- ({{ item.date | date: "%Y-%m-%d" }}) [{{ item.title }}]({{ site.url }}{{ site.baseurl }}{{ item.url }}){% endfor %}
+{% endif %}
 
 ## Social Links
 
+- [GitHub]({{ site.data.social.github.url }})
 - [LinkedIn]({{ site.data.social.linkedin.url }})
 - [Mastodon]({{ site.data.social.mastodon.url }})
-- [Threads]({{ site.data.social.threads.url }})
 - [Bluesky]({{ site.data.social.bluesky.url }})
-- [Telegram]({{ site.data.social.telegram.url }})
+- [Threads]({{ site.data.social.threads.url }})
 - [Twitter]({{ site.data.social.twitter.url }})
+- [Substack]({{ site.data.social.substack.url }})
+- [Telegram]({{ site.data.social.telegram.url }})
 
-## Website Feeds
+## Feeds & Sitemap
 
-- [RSS]({{ site.url | append: site.baseurl | append: site.feeds.rss }})
-- [Atom]({{ site.url | append: site.baseurl | append: site.feeds.atom}})
-- [JSON feed]({{ site.url | append: site.baseurl | append: site.feeds.json }})
+- [RSS]({{ site.url }}{{ site.baseurl }}{{ site.feeds.rss }})
+- [Atom]({{ site.url }}{{ site.baseurl }}{{ site.feeds.atom }})
+- [JSON Feed]({{ site.url }}{{ site.baseurl }}{{ site.feeds.json }})
+- [Sitemap]({{ site.url }}{{ site.baseurl }}/sitemap.xml)

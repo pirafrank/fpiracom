@@ -1,12 +1,17 @@
 ---
 title: "Automating AUR Packages with AURA and GitHub Actions"
 subtitle: "Generating PKGBUILD and .SRCINFO files from GitHub Releases and publishing to the Arch User Repository"
-description: "How AURA updates Arch User Repository packages using release metadata, minijinja templates, SSH-signed commits, and GitHub Actions."
+description: "How AURA automates Arch User Repository (AUR) -bin packages by generating PKGBUILD and .SRCINFO from GitHub Releases using minijinja templates, SSH-signed commits, and GitHub Actions."
 category: [ "Tutorials" ]
 tags: [ "CI-CD", "GitHub", "Linux", "Tools", "Python" ]
 seoimage: "3019/seo.jpg"
 series: "CLI tools packaging automation"
 part: 2
+faq:
+  - q: "What is AURA and what AUR packages does it maintain?"
+    a: "AURA (Arch User Repository Automation) is a Python/GitHub Actions automation repository that generates PKGBUILD and .SRCINFO files from GitHub Releases for packages such as poof-bin and vault-conductor-bin."
+  - q: "Why not reuse a Homebrew tap repository for AUR automation?"
+    a: "Homebrew taps commit Formula/*.rb files to GitHub, whereas AUR requires PKGBUILD and .SRCINFO files, different architecture naming, and pushing over SSH to aur.archlinux.org."
 ---
 
 ![Automating AUR packages with AURA and GitHub Actions]({{ site.baseurl }}/static/postimages/3019/aura-aur-package-automation.svg)

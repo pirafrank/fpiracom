@@ -9,6 +9,11 @@ tags: ["Security", "Cryptography", "PQC", "TLS", "SSH", "Git", "Rust", "Go", "Ja
 seoimage: "https://media.fpira.com/2026/12/cbEjDIcL6eY9eKuA-seo.jpg"
 math: false
 katex: false
+faq:
+  - q: "Are NIST's ML-KEM and ML-DSA post-quantum algorithms still safe after November 2026?"
+    a: "Yes. IBM Research clarified that Anthropic's November 30, 2026 cryptanalysis is theoretical and still requires a cryptographically relevant quantum computer; migrating to ML-KEM and ML-DSA remains the recommended path."
+  - q: "What minimum OpenSSH version supports post-quantum key exchange?"
+    a: "OpenSSH 9.9+ enables sntrup761x25519-sha512 by default and OpenSSH 10.0+ defaults to mlkem768x25519-sha256."
 ---
 
 {% include image.html

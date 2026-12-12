@@ -56,6 +56,9 @@
     <link rel="alternate" type="application/rss+xml" title="RSS - {{ site.name }} - {{ site.description }}" href="{{ site.url | append: site.baseurl | append: site.feeds.rss }}" />
     <link rel="alternate" type="application/atom+xml" title="Atom - {{ site.name }} - {{ site.description }}" href="{{ site.url | append: site.baseurl | append: site.feeds.atom }}" />
     <link rel="alternate" type="application/feed+json" title="JSON Feed - {{ site.name }} - {{ site.description }}" href="{{ site.url | append: site.baseurl | append: site.feeds.json }}" />
+    {% if page.collection == "posts" or page.layout == "post" %}
+    <link rel="alternate" type="text/markdown" title="Markdown - {{ page.title | escape_once }}" href="{{ site.url }}{{ site.baseurl }}{{ page.url }}.md" />
+    {% endif %}
 
     <!--[if lt IE 9]>
       <script src="https://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
@@ -76,10 +79,15 @@
     <!-- Main CSS -->
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
 
-    <!-- Font-Awesome -->
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css">
+    <!-- Font-Awesome (non-render-blocking) -->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css" media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
+      <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css">
+      <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css">
+    </noscript>
 
     <!-- Page-specific CSS -->
     {% if layout.custom_css %}
@@ -118,7 +126,7 @@
     {% endif %}
 
     <!-- SW registration -->
-    <script src="{{ site.baseurl }}/service-worker-register.js" ></script>
+    <script src="{{ site.baseurl }}/service-worker-register.js" defer></script>
 
     <!-- KaTeX Math Rendering -->
     {% if page.katex or page.math or layout.katex or layout.math or site.katex %}

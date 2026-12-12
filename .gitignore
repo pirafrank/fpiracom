@@ -74,3 +74,8 @@ _substack
 _drafts
 static/draftimages
 
+# plans
+**/plan.md
+**/PLAN.md
+**/*_plan.md
+**/plan_*.md

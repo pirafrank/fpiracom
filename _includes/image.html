@@ -16,7 +16,7 @@
 <figure class="image">
   <div style="display:flex; flex-direction: column; align-items: center">
     <a href="{{ image_url }}" class="glightbox">
-      <img src="{{ image_url }}" alt="{{ alt_text }}">
+      <img src="{{ image_url }}" alt="{{ alt_text }}" loading="lazy" decoding="async">
     </a>
     {% if include.link and include.desc %}
       <figcaption>

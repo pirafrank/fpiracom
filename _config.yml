@@ -90,13 +90,13 @@ home:
 collections:
   news:
     output: true
-    permalink: /news/:name/
+    permalink: /news/:name
   news_xr:
     output: true
-    permalink: /xr/:name/
+    permalink: /xr/:name
   news_ai:
     output: true
-    permalink: /ai/:name/
+    permalink: /ai/:name
 
 # Default values
 # has_fa: enable font-awesome
@@ -161,6 +161,39 @@ defaults:
       path: "pages/admin/**/*"
     values:
       sitemap: false
+      robots: "noindex"
+  -
+    scope:
+      path: "assets/files/**"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "api/**"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "jsonp/**"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "google22694754120b0882.html"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "pages/pages/search_algolia.html"
+    values:
+      sitemap: false
+      robots: "noindex"
+  -
+    scope:
+      path: "pages/pages/no-javascript.md"
+    values:
+      sitemap: false
+      robots: "noindex"
 
 # jekyll-archives settings
 jekyll-archives:
@@ -191,7 +224,7 @@ kramdown:
     css_class: "highlight"
     block.line_numbers: true
 highlighter: pygments
-permalink: '/blog/:year/:month/:title/'
+permalink: '/blog/:year/:month/:title'
 excerpt_separator: "\n\n"
 
 # reading speed (avg.)
@@ -258,6 +291,8 @@ jekyll-ai-related:
 include:
   - humans.txt
   - llms.txt
+  - llms-full.txt
+  - robots.txt
   - assets/vendor/**
   - .well-known/nostr.json
   - .well-known/openpgpkey/policy

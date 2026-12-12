@@ -2,18 +2,18 @@
 - title: Oh my! Terminals dropping from above
   uid: 2024-08-06-oh-my-terminals-are-dropping-from-above
   most_recent_edit: '2024-08-05T22:00:00+00:00'
-  url: "/blog/2024/08/oh-my-terminals-are-dropping-from-above/"
+  url: "/blog/2024/08/oh-my-terminals-are-dropping-from-above"
   date: '2024-08-06 00:00:00 +0200'
-  similarity: 0.643
+  similarity: 0.644
 - title: Fix blank lines when using Meld in WSL2
   uid: 2024-08-17-fix-blank-lines-when-using-meld-in-wsl2
   most_recent_edit: '2024-08-16T22:00:00+00:00'
   url: "/blog/2024/08/fix-blank-lines-when-using-meld-in-wsl2/"
   date: '2024-08-17 00:00:00 +0200'
-  similarity: 0.571
+  similarity: 0.573
 - title: A 30 seconds fix to a WSL2 catastrophic failure
   uid: 2026-07-09-wsl2-fix
   most_recent_edit: '2026-07-08T22:00:00+00:00'
-  url: "/blog/2026/07/wsl2-fix/"
+  url: "/blog/2026/07/wsl2-fix"
   date: '2026-07-09 00:00:00 +0200'
-  similarity: 0.553
+  similarity: 0.554

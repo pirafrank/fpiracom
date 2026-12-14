@@ -10,7 +10,7 @@ gem 'html-proofer'
 gem 'rake'
 gem "icalendar", "~> 2.14"
 gem 'feedparser', '~> 2.2'
-gem "rss", "~> 0.3.3"  # feedparser depends on this even if it's not in the gemspec
+gem "rss", "~> 0.3.4"  # feedparser depends on this even if it's not in the gemspec
 
 group :jekyll_plugins do
   gem "jekyll-devto", path: "plugins/jekyll-devto"

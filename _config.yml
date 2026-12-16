@@ -246,6 +246,11 @@ algolia:
 mermaid:
   src: '/assets/vendor/mermaid/mermaid.min.js'
 
+# jekyll-gist noscript fallback is served from _data/gists.json via
+# _plugins/cached_gist.rb, so it is fast and works offline/in CI.
+gist:
+  noscript: true
+
 # Use the following plug-ins
 plugins:
   - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem

@@ -1,0 +1,20 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>{{ site.name | xml_escape }} - Feeds</title>
+    <dateCreated>{{ site.time | date_to_rfc822 }}</dateCreated>
+  </head>
+  <body>
+    <outline text="{{ site.name | xml_escape }}" title="{{ site.name | xml_escape }}">
+      <outline type="rss" text="All posts" title="All posts"
+        xmlUrl="{{ '/feed.xml' | absolute_url }}" htmlUrl="{{ '/' | absolute_url }}" />
+      <outline type="rss" text="AI News" title="AI News"
+        xmlUrl="{{ '/ai/feed.xml' | absolute_url }}" htmlUrl="{{ '/ai/' | absolute_url }}" />
+      <outline type="rss" text="XR News" title="XR News"
+        xmlUrl="{{ '/xr/feed.xml' | absolute_url }}" htmlUrl="{{ '/xr/' | absolute_url }}" />
+    </outline>
+  </body>
+</opml>

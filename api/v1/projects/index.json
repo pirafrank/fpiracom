@@ -1,0 +1,7 @@
+---
+layout: compress
+---
+{% assign projects = site.data.projects.projects | sort: "creationDate" | reverse %}
+[{% for project in projects %}
+  {% include api/project.json project=project %}{% unless forloop.last %},{% endunless %}{% endfor %}
+]

@@ -1,0 +1,26 @@
+{% assign project = include.project %}
+{% assign skills = project.skills %}
+{% if skills == nil %}{% assign skills = "" | split: "," %}{% endif %}
+{% assign project_id = project.name | slugify %}
+{% if project.isArchived and project.maintained %}{% assign status = "supported" %}{% elsif project.isArchived %}{% assign status = "legacy" %}{% elsif project.maintained %}{% assign status = "active" %}{% else %}{% assign status = "experiment" %}{% endif %}
+{% if project.homepage contains "://" %}{% assign homepage = project.homepage %}{% elsif project.homepage and project.homepage != empty %}{% assign homepage = project.homepage | prepend: site.baseurl | prepend: site.url %}{% else %}{% assign homepage = nil %}{% endif %}
+{% if project.repourl contains "://" %}{% assign repo_url = project.repourl %}{% elsif project.repourl and project.repourl != empty %}{% assign repo_url = project.repourl | prepend: site.baseurl | prepend: site.url %}{% else %}{% assign repo_url = nil %}{% endif %}
+{% if project.image contains "://" %}{% assign image = project.image %}{% elsif project.image and project.image != empty %}{% assign image = project.image | prepend: site.baseurl | prepend: site.url %}{% else %}{% assign image = nil %}{% endif %}
+{
+  "type": "project",
+  "id": {{ project_id | jsonify }},
+  "name": {{ project.name | jsonify }},
+  "description": {{ project.description | jsonify }},
+  "group": {{ project.group | jsonify }},
+  "status": {{ status | jsonify }},
+  "homepage": {{ homepage | jsonify }},
+  "repoUrl": {{ repo_url | jsonify }},
+  "image": {{ image | jsonify }},
+  "license": {{ project.license | default: nil | jsonify }},
+  "skills": {{ skills | jsonify }},
+  "creationDate": {{ project.creationDate | default: nil | jsonify }},
+  "lastUpdate": {{ project.lastUpdate | default: nil | jsonify }},
+  "isFeatured": {{ project.isFeatured | default: false | jsonify }},
+  "isArchived": {{ project.isArchived | default: false | jsonify }},
+  "maintained": {{ project.maintained | default: false | jsonify }}
+}

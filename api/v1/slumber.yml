@@ -78,6 +78,22 @@ requests:
     authentication: null
     query: []
     headers: {}
+  v1ProjectsGet: !request
+    name: 'Projects: Get all projects'
+    method: GET
+    url: '{{host}}/v1/projects'
+    body: null
+    authentication: null
+    query: []
+    headers: {}
+  v1ProjectsFeaturedGet: !request
+    name: 'Projects: Get featured projects'
+    method: GET
+    url: '{{host}}/v1/projects/featured'
+    body: null
+    authentication: null
+    query: []
+    headers: {}
   v1PostsGet: !request
     name: 'Posts: Get all posts (sorted by last update date)'
     method: GET

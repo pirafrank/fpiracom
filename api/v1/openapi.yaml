@@ -97,6 +97,34 @@ paths:
                   $ref: '#/components/schemas/Page'
 
 
+  /v1/projects:
+    get:
+      operationId: v1ProjectsGet
+      summary: 'Projects: Get all projects'
+      responses:
+        '200':
+          description: List of projects, sorted by creation date descending
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Project'
+
+  /v1/projects/featured:
+    get:
+      operationId: v1ProjectsFeaturedGet
+      summary: 'Projects: Get featured projects'
+      responses:
+        '200':
+          description: List of featured projects, sorted by creation date descending
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Project'
+
   /v1/posts:
 
     get:
@@ -249,6 +277,57 @@ components:
         - category
         - tag
         - page
+        - project
+    Project:
+      type: object
+      properties:
+        type:
+          $ref: "#/components/schemas/Type"
+        id:
+          type: string
+          description: Slug derived from the project name
+        name:
+          type: string
+        description:
+          type: string
+        group:
+          type: string
+        status:
+          type: string
+          enum:
+            - active
+            - supported
+            - experiment
+            - legacy
+          description: 'Derived from isArchived and maintained: active (not archived, maintained), supported (archived, maintained), experiment (not archived, not maintained), legacy (archived, not maintained)'
+        homepage:
+          type: [string, "null"]
+          format: uri
+        repoUrl:
+          type: [string, "null"]
+          format: uri
+        image:
+          type: [string, "null"]
+          format: uri
+        license:
+          type: [string, "null"]
+        skills:
+          type: array
+          items:
+            type: string
+        creationDate:
+          type: [string, "null"]
+          format: date-time
+        lastUpdate:
+          type: [string, "null"]
+          format: date-time
+        isFeatured:
+          type: boolean
+        isArchived:
+          type: boolean
+        maintained:
+          type: boolean
+
     Page:
       type: object
       properties:
